@@ -11,6 +11,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Zaragoza Fresca</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
@@ -231,6 +232,8 @@ body{font-family:'Google Sans',Roboto,system-ui,sans-serif}
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script>
 <script>
 window.addEventListener('error',e=>{const t=document.getElementById('toast');if(t){t.textContent='Error: '+(e.message||'desconocido');t.style.display='block'}});
 if(!window.L){document.addEventListener('DOMContentLoaded',()=>{document.body.insertAdjacentHTML('beforeend','<div style="position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font:16px Roboto,sans-serif;background:#fff;z-index:9999">No se pudo cargar el mapa. Comprueba la conexión y recarga.</div>')})}
@@ -310,15 +313,18 @@ function hoursTxt(r){const D=['D','L','M','X','J','V','S'];const f=x=>{const h=M
 /* ===== Mapa ===== */
 const map=L.map('map',{zoomControl:false,attributionControl:true}).setView([41.6505,-0.8870],15);
 map.attributionControl.setPrefix(false);
+const DARK=matchMedia('(prefers-color-scheme: dark)').matches;
+const hasGL=(()=>{try{const c=document.createElement('canvas');return !!(window.maplibregl&&L.maplibreGL&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}})();
+const esri=(svc,o={})=>L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/'+svc+'/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:19,...o});
 const tiles={
- mapa:L.tileLayer('https://{s}.basemaps.cartocdn.com/'+(matchMedia('(prefers-color-scheme: dark)').matches?'dark_all':'rastertiles/voyager')+'/{z}/{x}/{y}{r}.png',{maxZoom:20,attribution:'© OpenStreetMap · © CARTO'}),
- sat:L.layerGroup([L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'© Esri, Maxar'}),L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png',{maxZoom:20})])
+ mapa:hasGL?L.maplibreGL({style:'https://tiles.openfreemap.org/styles/'+(DARK?'dark':'liberty'),attribution:'© OpenFreeMap · © OpenStreetMap'}):L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}),
+ sat:L.layerGroup([esri('World_Imagery',{attribution:'© Esri, Maxar'}),esri('Reference/World_Transportation',{opacity:.9}),esri('Reference/World_Boundaries_and_Places')])
 };
 let baseKey=store.get('zf_base','mapa');tiles[baseKey].addTo(map);
 /* Mapa de respaldo: si los mapas reales no cargan (vista previa o sin conexión) */
 let tileErr=0,fallback=null;
 const onTileErr=()=>{if(++tileErr>3&&!fallback)drawFallback()};
-tiles.mapa.on('tileerror',onTileErr);tiles.sat.eachLayer(l=>l.on('tileerror',onTileErr));
+tiles.mapa.on?.('tileerror',onTileErr);tiles.sat.eachLayer(l=>l.on('tileerror',onTileErr));
 function drawFallback(){const dark=matchMedia('(prefers-color-scheme: dark)').matches;$('#map').style.background=dark?'#1f2a2e':'#f2efe9';fallback=L.layerGroup().addTo(map);
  const W=dark?'#2f6f85':'#a5d5e6',RD=dark?'#3a474c':'#ffffff',RC=dark?'#2a3437':'#dfd9cf';
  const RIOS=[[9,[[41.6745,-0.95],[41.674,-0.93],[41.671,-0.918],[41.666,-0.905],[41.662,-0.895],[41.6595,-0.885],[41.6578,-0.878],[41.6585,-0.872],[41.662,-0.865],[41.663,-0.855],[41.658,-0.84]]],[4,[[41.615,-0.895],[41.628,-0.892],[41.638,-0.886],[41.644,-0.88],[41.649,-0.872],[41.6545,-0.868],[41.66,-0.866]]],[3,[[41.62,-0.95],[41.63,-0.92],[41.634,-0.905],[41.63,-0.885],[41.629,-0.87],[41.633,-0.85],[41.64,-0.83]]]];
