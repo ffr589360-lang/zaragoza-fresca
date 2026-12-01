@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#1a73e8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ZGZ Fresca">
 <link rel="manifest" href="manifest.webmanifest">
@@ -184,6 +184,15 @@ body{font-family:'Google Sans',Roboto,system-ui,sans-serif}
 @media(prefers-reduced-motion:reduce){.sheet,.fabs{transition:none}}
 .sheet{transform:translateY(calc(100% + var(--navh,62px) + 30px));visibility:hidden;transition:transform .25s ease,max-height .25s ease,visibility 0s .25s}
 .sheet.open{transform:none;visibility:visible;transition:transform .25s ease,max-height .25s ease,visibility 0s}
+
+.dot2{border-radius:50%;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.dot2 svg{width:62%;height:62%;fill:#fff}
+.bz{width:26px;height:26px;border-radius:50%;background:#e53935;color:#fff;font:700 12px Roboto,sans-serif;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.bz.empty{background:#9aa0a6}
+.nav em{font-style:normal}
+.mbtn span{display:block}
+a.act{text-decoration:none}
+.info-row a{color:var(--blue)}
 </style>
 </head>
 <body>
@@ -192,8 +201,8 @@ body{font-family:'Google Sans',Roboto,system-ui,sans-serif}
 <div class="top">
   <form class="search" id="searchForm" role="search">
     <span class="brand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5s-6.5 7-6.5 11.6a6.5 6.5 0 0 0 13 0C18.5 9.5 12 2.5 12 2.5zm-2.6 12.2a.9.9 0 0 1 1.8 0 1.6 1.6 0 0 0 1.6 1.6.9.9 0 0 1 0 1.8 3.4 3.4 0 0 1-3.4-3.4z"/></svg></span>
-    <input id="q" type="search" placeholder="¿A dónde vas? Busca en Zaragoza" autocomplete="off" enterkeyhint="search" aria-label="Buscar lugar">
-    <button type="button" class="avatar" id="easyBtn" aria-label="Modo fácil">Fácil</button>
+    <input id="q" type="search" placeholder="¿A dónde vas? Busca en Zaragoza" data-ip="search" autocomplete="off" enterkeyhint="search" aria-label="Buscar lugar">
+    <button type="button" class="avatar" id="easyBtn" aria-label="Modo fácil" data-i="easy">Fácil</button>
   </form>
   <div class="chips" id="chips"></div>
 </div>
@@ -204,7 +213,7 @@ body{font-family:'Google Sans',Roboto,system-ui,sans-serif}
   <button class="fbtn" id="locBtn" aria-label="Mi ubicación"><svg width="24" height="24" viewBox="0 0 24 24"><path fill="#1a73e8" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm9 3h-2.1A7 7 0 0 0 13 5.1V3h-2v2.1A7 7 0 0 0 5.1 11H3v2h2.1A7 7 0 0 0 11 18.9V21h2v-2.1a7 7 0 0 0 5.9-5.9H21v-2zm-9 6a5 5 0 1 1 0-10 5 5 0 0 1 0 10z"/></svg></button>
   </div>
 <div class="fabs" id="fabs">
-  <button class="fbtn go" id="freshBtn"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 2s-6 6.6-6 11a6 6 0 0 0 12 0c0-4.4-6-11-6-11z"/></svg>Lo más fresco</button>
+  <button class="fbtn go" id="freshBtn"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 2s-6 6.6-6 11a6 6 0 0 0 12 0c0-4.4-6-11-6-11z"/></svg><span data-i="fresh">Lo más fresco</span></button>
 </div>
 
 <section class="sheet" id="sheet" aria-live="polite">
@@ -214,331 +223,436 @@ body{font-family:'Google Sans',Roboto,system-ui,sans-serif}
 </section>
 
 <nav class="nav" id="nav">
-  <button data-t="explorar" class="on"><span><svg viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span>Explorar</button>
-  <button data-t="ir"><span><svg viewBox="0 0 24 24"><path d="m21.7 11.3-9-9a1 1 0 0 0-1.4 0l-9 9a1 1 0 0 0 0 1.4l9 9a1 1 0 0 0 1.4 0l9-9a1 1 0 0 0 0-1.4zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5-3.5 3.5z"/></svg></span>Ir</button>
-  <button data-t="calor"><span><svg viewBox="0 0 24 24"><path d="M15 13V5a3 3 0 0 0-6 0v8a5 5 0 1 0 6 0zm-3 7a3 3 0 0 1-1-5.8V5a1 1 0 0 1 2 0v9.2A3 3 0 0 1 12 20z"/></svg></span>Calor</button>
-  <button data-t="reportar"><span><svg viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 0 0-2 2v14l4-4h12a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-6 9h-2v-2h2v2zm0-4h-2V5h2v3z"/></svg></span>Reportar</button>
-  <button data-t="vecinos"><span><svg viewBox="0 0 24 24"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 2c-2.3 0-7 1.2-7 3.5V19h14v-2.5C15 14.2 10.3 13 8 13zm8 0h-1c1.2.9 2 2 2 3.5V19h6v-2.5c0-2.3-4.7-3.5-7-3.5z"/></svg></span>Vecinos</button>
+  <button data-t="explorar" class="on"><span><svg viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span><em data-i="nav_explorar">Explorar</em></button>
+  <button data-t="ir"><span><svg viewBox="0 0 24 24"><path d="m21.7 11.3-9-9a1 1 0 0 0-1.4 0l-9 9a1 1 0 0 0 0 1.4l9 9a1 1 0 0 0 1.4 0l9-9a1 1 0 0 0 0-1.4zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5-3.5 3.5z"/></svg></span><em data-i="nav_ir">Ir</em></button>
+  <button data-t="calor"><span><svg viewBox="0 0 24 24"><path d="M15 13V5a3 3 0 0 0-6 0v8a5 5 0 1 0 6 0zm-3 7a3 3 0 0 1-1-5.8V5a1 1 0 0 1 2 0v9.2A3 3 0 0 1 12 20z"/></svg></span><em data-i="nav_calor">Calor</em></button>
+  <button data-t="reportar"><span><svg viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 0 0-2 2v14l4-4h12a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-6 9h-2v-2h2v2zm0-4h-2V5h2v3z"/></svg></span><em data-i="nav_reportar">Reportar</em></button>
+  <button data-t="vecinos"><span><svg viewBox="0 0 24 24"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 2c-2.3 0-7 1.2-7 3.5V19h14v-2.5C15 14.2 10.3 13 8 13zm8 0h-1c1.2.9 2 2 2 3.5V19h6v-2.5c0-2.3-4.7-3.5-7-3.5z"/></svg></span><em data-i="nav_vecinos">Vecinos</em></button>
 </nav>
 
 <div class="toast" id="toast"></div>
 
 <div class="easy" id="easy" role="dialog" aria-label="Modo fácil">
-  <div style="display:flex;justify-content:space-between;align-items:center"><h2>Modo fácil</h2><button class="btn2" id="easyClose" style="font-size:18px">Volver</button></div>
-  <button class="mbtn" style="background:#1a73e8" id="eDonde">¿Dónde me refresco?<small>El sitio fresco más cercano</small></button>
-  <button class="mbtn" style="background:#ea4335" id="eLlamar">Quiero que me llamen<small>Un voluntario joven se pondrá en contacto</small></button>
-  <button class="mbtn" style="background:#188038" id="eConsejos">Consejos para el calor<small>Lo importante, en pocas palabras</small></button>
+  <div style="display:flex;justify-content:space-between;align-items:center"><h2 data-i="easy_t">Modo fácil</h2><button class="btn2" id="easyClose" style="font-size:18px" data-i="back">Volver</button></div>
+  <button class="mbtn" style="background:#1a73e8" id="eDonde"><span data-i="e1">¿Dónde me refresco?</span><small data-i="e1s">El sitio fresco más cercano</small></button>
+  <button class="mbtn" style="background:#ea4335" id="eLlamar"><span data-i="e2">Quiero que me llamen</span><small data-i="e2s">Un voluntario joven se pondrá en contacto</small></button>
+  <button class="mbtn" style="background:#188038" id="eConsejos"><span data-i="e3">Consejos para el calor</span><small data-i="e3s">Lo importante, en pocas palabras</small></button>
   <div class="mout" id="eOut"></div>
 </div>
+
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script>
 <script>
 window.addEventListener('error',e=>{const t=document.getElementById('toast');if(t){t.textContent='Error: '+(e.message||'desconocido');t.style.display='block'}});
-if(!window.L){document.addEventListener('DOMContentLoaded',()=>{document.body.insertAdjacentHTML('beforeend','<div style="position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font:16px Roboto,sans-serif;background:#fff;z-index:9999">No se pudo cargar el mapa. Comprueba la conexión y recarga.</div>')})}
 {
-/* ===== Configuración ===== */
-const SUPABASE_URL='';   // p. ej. 'https://xxxx.supabase.co'
+/* ================= CONFIGURACIÓN ================= */
+const SUPABASE_URL='';   // p. ej. 'https://xxxx.supabase.co'  (vacío = datos solo en este móvil)
 const SUPABASE_KEY='';   // clave anon pública
+const PANEL_PIN='zgz2027'; // PIN del panel de la entidad (cámbialo)
 const SIM_DEFAULT={lat:41.6505,lng:-0.8805}; // Plaza España
+const CENTER={lat:41.6488,lng:-0.8891};
 /* Tablas Supabase (SQL):
-create table reportes (id bigint generated always as identity primary key, ts bigint, tipo text, fuente_id text, lat float8, lng float8, texto text, foto text);
+create table reportes (id text primary key, ts bigint, tipo text, fuente_id text, lat float8, lng float8, texto text, foto text, nombre text);
+create table votos (id bigint generated always as identity primary key, ts bigint, report_id text, voto text);
 create table voluntarios (id bigint generated always as identity primary key, ts bigint, nombre text, barrio text, disp text);
 create table peticiones (id bigint generated always as identity primary key, ts bigint, nombre text, barrio text);
-alter table reportes enable row level security; create policy "leer" on reportes for select using (true); create policy "crear" on reportes for insert with check (true);
-(igual para voluntarios; en peticiones solo insert)
+-- en cada tabla: alter table X enable row level security; create policy "leer" on X for select using (true); create policy "crear" on X for insert with check (true);
+-- (en peticiones, solo la política de insertar)
 */
+const WFS='https://idezar-sig.zaragoza.es/servicios/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&srsName=EPSG:4326&typeNames=';
+const ZGZ='https://www.zaragoza.es/sede/servicio/';
+const QUEJAS='https://www.zaragoza.es/sede/servicio/quejas-sugerencias/new';
 
-/* ===== Datos de ejemplo (ubicaciones aproximadas; se sustituirán por datos abiertos del Ayuntamiento) ===== */
-const REFUGIOS=[
- {id:'r1',n:'Biblioteca de Aragón',t:'Biblioteca',lat:41.6487,lng:-0.8879,h:[[1,5,8.5,21]],a:true},
- {id:'r2',n:'Centro Cívico Delicias',t:'Centro cívico',lat:41.6497,lng:-0.9056,h:[[1,5,9,21.5],[6,6,9,14]],a:true},
- {id:'r3',n:'Centro Cívico Universidad',t:'Centro cívico',lat:41.6440,lng:-0.8990,h:[[1,5,9,21.5]],a:true},
- {id:'r4',n:'Centro Cívico Torrero',t:'Centro cívico',lat:41.6320,lng:-0.8790,h:[[1,5,9,21.5]],a:false},
- {id:'r5',n:'Centro Cívico Río Ebro',t:'Centro cívico',lat:41.6710,lng:-0.8880,h:[[1,5,9,21.5],[6,6,9,14]],a:true},
- {id:'r6',n:'Etopia',t:'Centro cultural',lat:41.6585,lng:-0.9110,h:[[0,6,10,20]],a:true},
- {id:'r7',n:'Centro Cívico Salvador Allende',t:'Centro cívico',lat:41.6440,lng:-0.8620,h:[[1,5,9,21.5]],a:true},
- {id:'r8',n:'Centro Cívico Oliver',t:'Centro cívico',lat:41.6440,lng:-0.9250,h:[[1,5,9,21.5]],a:false},
- {id:'r9',n:'Centro Cívico San José',t:'Centro cívico',lat:41.6390,lng:-0.8700,h:[[1,5,9,21.5]],a:true},
- {id:'r10',n:'CaixaForum Zaragoza',t:'Museo',lat:41.6535,lng:-0.8960,h:[[0,6,10,20]],a:true},
- {id:'r11',n:'Centro Cívico Tío Jorge',t:'Centro cívico',lat:41.6640,lng:-0.8740,h:[[1,5,9,21.5]],a:true}
-];
-const PARQUES=[
- {id:'p1',n:'Parque Grande José Antonio Labordeta',lat:41.6335,lng:-0.8990,r:450},{id:'p2',n:'Parque del Agua Luis Buñuel',lat:41.6705,lng:-0.9095,r:600},
- {id:'p3',n:'Parque Delicias',lat:41.6455,lng:-0.9155,r:250},{id:'p4',n:'Parque Bruil',lat:41.6525,lng:-0.8695,r:150},
- {id:'p5',n:'Parque Tío Jorge',lat:41.6685,lng:-0.8745,r:220},{id:'p6',n:'Parque Pignatelli',lat:41.6435,lng:-0.8890,r:130},
- {id:'p7',n:'Jardines de la Aljafería',lat:41.6565,lng:-0.8970,r:150},{id:'p8',n:'Riberas del Ebro',lat:41.6600,lng:-0.8800,r:200},
- {id:'p9',n:'Parque Torre Ramona',lat:41.6445,lng:-0.8555,r:200},{id:'p10',n:'Parque Oliver',lat:41.6440,lng:-0.9330,r:250},
- {id:'p11',n:'Parque Castillo Palomar',lat:41.6360,lng:-0.8850,r:130},{id:'p12',n:'Paseo Independencia',lat:41.6480,lng:-0.8840,r:120},
- {id:'p13',n:'Paseo Sagasta',lat:41.6420,lng:-0.8860,r:120},{id:'p14',n:'Gran Vía',lat:41.6440,lng:-0.8900,r:120}
-];
-const FUENTES=[
- {id:'f1',n:'Plaza España',lat:41.6505,lng:-0.8805},{id:'f2',n:'Plaza del Pilar',lat:41.6560,lng:-0.8775},
- {id:'f3',n:'Plaza San Francisco',lat:41.6425,lng:-0.8960},{id:'f4',n:'Plaza Paraíso',lat:41.6475,lng:-0.8820},
- {id:'f5',n:'Plaza Aragón',lat:41.6470,lng:-0.8870},{id:'f6',n:'Plaza Roma',lat:41.6480,lng:-0.9040},
- {id:'f7',n:'Plaza Europa',lat:41.6545,lng:-0.8935},{id:'f8',n:'Entrada Parque Grande',lat:41.6385,lng:-0.8920},
- {id:'f9',n:'Plaza Utrillas',lat:41.6395,lng:-0.8735},{id:'f10',n:'Avenida Cataluña',lat:41.6635,lng:-0.8700},
- {id:'f11',n:'Plaza San Miguel',lat:41.6522,lng:-0.8762},{id:'f12',n:'Plaza de los Sitios',lat:41.6497,lng:-0.8763},
- {id:'f13',n:'Parque del Agua (norte)',lat:41.6735,lng:-0.9060}
-];
-const SENSORES=[
- {id:'s1',b:'Delicias',lat:41.6480,lng:-0.9080,p:40.3},{id:'s2',b:'San José',lat:41.6400,lng:-0.8720,p:39.9},
- {id:'s3',b:'Las Fuentes',lat:41.6460,lng:-0.8600,p:39.7},{id:'s4',b:'Centro',lat:41.6505,lng:-0.8830,p:39.1},
- {id:'s5',b:'Torrero',lat:41.6300,lng:-0.8780,p:38.9},{id:'s6',b:'Oliver',lat:41.6420,lng:-0.9280,p:38.8},
- {id:'s7',b:'Actur',lat:41.6735,lng:-0.8920,p:38.6},{id:'s8',b:'Parque Grande',lat:41.6340,lng:-0.9010,p:36.2}
-];
-SENSORES.forEach(s=>{s.h=Array.from({length:24},(_,i)=>+(s.p-13*(1-Math.exp(-((i-17)**2)/50))).toFixed(1));s.t=s.h[new Date().getHours()]});
-const hhmm=d=>d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
-const tempAt=h=>SENSORES.reduce((a,x)=>a+x.h[h],0)/SENSORES.length;
-let depart=null;const departDate=()=>{if(!depart)return new Date();const[h,m]=depart.split(':').map(Number),d=new Date();d.setHours(h,m,0,0);return d};
-const BICI=[[41.6735,-0.8920,37.4],[41.6700,-0.8880,37.9],[41.6660,-0.8840,38.2],[41.6620,-0.8800,36.9],[41.6585,-0.8790,35.8],[41.6560,-0.8790,38.6],[41.6530,-0.8800,39.4],[41.6505,-0.8810,39.8],[41.6490,-0.8860,40.1],[41.6485,-0.8920,40.4],[41.6482,-0.8980,40.9],[41.6480,-0.9040,41.2],[41.6470,-0.9100,39.6],[41.6460,-0.9150,36.8]];
-const BARRIOS=['Centro','Casco Histórico','Delicias','Actur','Arrabal','Torrero','Las Fuentes','San José','Universidad','Oliver','La Almozara','Valdespartera','Casablanca','Miralbueno','Santa Isabel'];
-const CONSEJOS=['Bebe agua a menudo, aunque no tengas sed.','Evita salir entre las 12:00 y las 18:00.','Busca la sombra y lleva gorra o sombrero.','Ropa ligera, holgada y de colores claros.','Cierra persianas de día y ventila por la noche.','Comidas ligeras: fruta, verdura, gazpacho.','Si te mareas o te duele la cabeza, ve a un sitio fresco y llama al 112 si no mejora.','Pregunta por tus vecinos mayores o que viven solos.'];
-const CAT={refugio:{c:'#1a73e8',n:'Refugio climático',i:'M12 3 3 10h2v9h5v-6h4v6h5v-9h2z'},fuente:{c:'#00acc1',n:'Fuente',i:'M12 3s-6 6.6-6 11a6 6 0 0 0 12 0c0-4.4-6-11-6-11z'},parque:{c:'#188038',n:'Parque / sombra',i:'M12 2 6 11h3l-4 6h6v4h2v-4h6l-4-6h3z'},sin_sombra:{c:'#ea4335',n:'Zona sin sombra',i:'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v3h-2zm0 19h2v3h-2zM1 11h3v2H1zm19 0h3v2h-3z'},fresco:{c:'#0f9d8a',n:'Sitio fresco',i:'M11 2h2v20h-2zM4.2 6.6l1.4-1.4 13.2 13.2-1.4 1.4zM18.8 5.2l1.4 1.4L6.6 19.8l-1.4-1.4z'},lugar:{c:'#5f6368',n:'Lugar',i:'M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'},otro:{c:'#9334e6',n:'Otro',i:'M11 7h2v6h-2zm0 8h2v2h-2z'}};
+/* ================= IDIOMAS ================= */
+const T={es:{search:'¿A dónde vas? Busca en Zaragoza',easy:'Fácil',fresh:'Lo más fresco',nav_explorar:'Explorar',nav_ir:'Ir',nav_calor:'Calor',nav_reportar:'Reportar',nav_vecinos:'Vecinos',easy_t:'Modo fácil',back:'Volver',e1:'¿Dónde me refresco?',e1s:'El sitio fresco más cercano',e2:'Quiero que me llamen',e2s:'Un voluntario joven se pondrá en contacto',e3:'Consejos para el calor',e3s:'Lo importante, en pocas palabras',
+ c_ref:'Refugios',c_fue:'Fuentes',c_arb:'Árboles',c_tra:'Tranvía y bus',c_biz:'Bizi',c_tem:'Temperatura',c_rep:'Reportes',
+ near:'Sitios frescos cerca',howto:'Cómo llegar',transit:'En bus o tranvía',report_here:'Reportar aquí',your_loc:'Tu ubicación',your_loc_sim:'Tu ubicación (simulada)',leave:'Salir',now:'Ahora',later:'Más tarde…',best_hour:'Hora más fresca',
+ heat_now:'Calor ahora',map_type:'Tipo de mapa',map:'Mapa',sat:'Satélite',location:'Ubicación',real:'Real (GPS)',sim:'Simulada',move_sim:'Mover mi ubicación simulada',language:'Idioma',alerts:'Avisos de calor',on:'Activados',off:'Desactivados',
+ walk:'a pie',arrive:'llega',shade:'sombra',fountains:'fuentes',faster:'Más rápida',fresher:'Más fresca',
+ add_fountain:'Añadir fuente',add_refill:'Añadir «Rellena tu botella»',send:'Enviar',volunteer:'Hazte voluntario',signup:'Apuntarme'},
+ en:{search:'Where to? Search Zaragoza',easy:'Easy',fresh:'Coolest spot',nav_explorar:'Explore',nav_ir:'Go',nav_calor:'Heat',nav_reportar:'Report',nav_vecinos:'Neighbours',easy_t:'Easy mode',back:'Back',e1:'Where can I cool down?',e1s:'The nearest cool place',e2:'Please call me',e2s:'A young volunteer will contact you',e3:'Heat tips',e3s:'The essentials, in a few words',
+ c_ref:'Cool spots',c_fue:'Fountains',c_arb:'Trees',c_tra:'Tram & bus',c_biz:'Bizi bikes',c_tem:'Temperature',c_rep:'Reports',
+ near:'Cool places nearby',howto:'Directions',transit:'By bus or tram',report_here:'Report here',your_loc:'Your location',your_loc_sim:'Your location (simulated)',leave:'Leave',now:'Now',later:'Later…',best_hour:'Coolest hour',
+ heat_now:'Heat now',map_type:'Map type',map:'Map',sat:'Satellite',location:'Location',real:'Real (GPS)',sim:'Simulated',move_sim:'Move my simulated location',language:'Language',alerts:'Heat alerts',on:'On',off:'Off',
+ walk:'walking',arrive:'arrives',shade:'shade',fountains:'fountains',faster:'Fastest',fresher:'Coolest',
+ add_fountain:'Add fountain',add_refill:'Add «Refill your bottle»',send:'Send',volunteer:'Become a volunteer',signup:'Sign me up'}};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let LANG=store.get('zf_lang','es');
+const t=k=>(T[LANG]&&T[LANG][k])||T.es[k]||k;
+function applyLang(){document.documentElement.lang=LANG;document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));document.querySelectorAll('[data-ip]').forEach(e=>e.placeholder=t(e.dataset.ip));renderChips()}
 
-/* ===== Utilidades ===== */
+/* ================= UTILIDADES ================= */
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dist=(a,b)=>{const R=6371e3,r=Math.PI/180,dl=(b.lat-a.lat)*r,dg=(b.lng-a.lng)*r;const x=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
 const fmtD=m=>m<1000?Math.round(m/10)*10+' m':(m/1000).toFixed(1).replace('.',',')+' km';
 const fmtT=s=>{const m=Math.max(1,Math.round(s/60));return m<60?m+' min':Math.floor(m/60)+' h '+(m%60)+' min'};
 const num=n=>String(n).replace('.',',');
-const heat=t=>{const k=Math.min(1,Math.max(0,(t-35)/6));const a=[[24,128,56],[249,171,0],[234,67,53],[165,14,14]];const i=Math.min(2,Math.floor(k*3)),f=k*3-i;return 'rgb('+a[i].map((v,j)=>Math.round(v+(a[i+1][j]-v)*f))+')'};
-let tt;function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',2600)}
-const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-function isOpen(r,d=new Date()){const wd=d.getDay(),h=d.getHours()+d.getMinutes()/60;return r.h.some(([a,b,o,c])=>wd>=a&&wd<=b&&h>=o&&h<c)}
-function hoursTxt(r){const D=['D','L','M','X','J','V','S'];const f=x=>{const h=Math.floor(x),m=Math.round((x-h)*60);return h+':'+String(m).padStart(2,'0')};return r.h.map(([a,b,o,c])=>(a===0&&b===6?'Todos los días':D[a]+'–'+D[b])+' '+f(o)+'–'+f(c)).join(' · ')}
+const hhmm=d=>d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
+const heat=t=>{const k=Math.min(1,Math.max(0,(t-25)/16));const a=[[24,128,56],[249,171,0],[234,67,53],[165,14,14]];const i=Math.min(2,Math.floor(k*3)),f=k*3-i;return 'rgb('+a[i].map((v,j)=>Math.round(v+(a[i+1][j]-v)*f))+')'};
+let tt;function toast(x,ms=2800){const e=$('#toast');e.textContent=x;e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',ms)}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+async function getJSON(url,{ttl=0,key,timeout=15000,accept=true}={}){key=key||'zc:'+url;
+ if(ttl){const c=store.get(key,null);if(c&&Date.now()-c.t<ttl)return c.d}
+ const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),timeout);
+ try{const r=await fetch(url,{signal:ac.signal,headers:accept?{Accept:'application/json'}:{}});if(!r.ok)throw new Error('HTTP '+r.status);const d=await r.json();if(ttl)store.set(key,{t:Date.now(),d});return d}
+ catch(e){if(ttl){const c=store.get(key,null);if(c)return c.d}throw e}finally{clearTimeout(tm)}}
 
-/* ===== Mapa ===== */
-const map=L.map('map',{zoomControl:false,attributionControl:true}).setView([41.6505,-0.8870],15);
+/* ================= CATEGORÍAS E ICONOS ================= */
+const P={home:'M12 3 3 10h2v9h5v-6h4v6h5v-9h2z',drop:'M12 3s-6 6.6-6 11a6 6 0 0 0 12 0c0-4.4-6-11-6-11z',tree:'M12 2 6 11h3l-4 6h6v4h2v-4h6l-4-6h3z',book:'M6 2h11a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 2v12h11V4z',museum:'M12 2 2 7v2h20V7zM4 11v7h3v-7zm6.5 0v7h3v-7zM17 11v7h3v-7zM2 20h20v2H2z',pool:'M2 18c2 0 2-1.5 4-1.5S8 18 10 18s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5V20c-2 0-2 1.5-4 1.5s-2-1.5-4-1.5-2 1.5-4 1.5-2-1.5-4-1.5S4 21.5 2 21.5zM8 4a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm9.5 9.5L12 7.6 9 10.5l3 3z',people:'M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 2c-2.3 0-7 1.2-7 3.5V19h14v-2.5C15 14.2 10.3 13 8 13zm8 0h-1c1.2.9 2 2 2 3.5V19h6v-2.5c0-2.3-4.7-3.5-7-3.5z',bag:'M7 7V6a5 5 0 0 1 10 0v1h3v14H4V7zm2 0h6V6a3 3 0 0 0-6 0z',wc:'M5 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm14 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3 8h4v6H6v8H4v-8H3zm13 0h6l-2 8h-1v6h-2v-6h-1z',pin:'M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z',sun:'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v3h-2zm0 19h2v3h-2zM1 11h3v2H1zm19 0h3v2h-3z',snow:'M11 2h2v20h-2zM4.2 6.6l1.4-1.4 13.2 13.2-1.4 1.4zM18.8 5.2l1.4 1.4L6.6 19.8l-1.4-1.4z',info:'M11 7h2v2h-2zm0 4h2v6h-2z',tram:'M8 2h8v2h-3v2h3a3 3 0 0 1 3 3v8a3 3 0 0 1-2 2.8l1.5 2.2H16l-1.3-2H9.3L8 22H5.5L7 19.8A3 3 0 0 1 5 17V9a3 3 0 0 1 3-3h3V4H8zm-1 7v4h10V9zm1.5 6a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm7 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z',bus:'M4 16V6c0-3 3-4 8-4s8 1 8 4v10c0 .9-.4 1.7-1 2.2V20a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H9v1a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-1.8A3 3 0 0 1 4 16zm3.5 1a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm9 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM6 11h12V6H6z',bike:'M5 11a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 6a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm14-6a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 6a2 2 0 1 1 0-4 2 2 0 0 1 0 4zM15 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm-3.6 3.5L8 11l3 2v5h2v-6.4l-2-1.6 2.4-2.4 1.6 2.4H18V8h-3.2z',star:'M12 17.3 18.2 21l-1.6-7L22 9.2l-7.2-.6L12 2 9.2 8.6 2 9.2 7.4 14l-1.6 7z'};
+const CAT={
+ civico:{c:'#1a73e8',n:'Centro cívico',i:P.home,ref:1},biblioteca:{c:'#5e35b1',n:'Biblioteca',i:P.book,ref:1},museo:{c:'#8e24aa',n:'Museo',i:P.museum,ref:1},mayores:{c:'#00897b',n:'Centro de mayores',i:P.people,ref:1},comercial:{c:'#f4511e',n:'Centro comercial',i:P.bag,ref:1},piscina:{c:'#039be5',n:'Piscina',i:P.pool,ref:1},aseo:{c:'#6d4c41',n:'Aseo público gratuito',i:P.wc},
+ fuente:{c:'#00acc1',n:'Fuente de agua potable',i:P.drop},fuente_vecinos:{c:'#26c6da',n:'Fuente añadida por vecinos',i:P.drop},rellena:{c:'#0097a7',n:'Rellena tu botella',i:P.drop},
+ arbol:{c:'#2e7d32',n:'Árbol',i:P.tree},tram:{c:'#c62828',n:'Parada de tranvía',i:P.tram},bus:{c:'#d32f2f',n:'Parada de bus',i:P.bus},bizi:{c:'#e53935',n:'Estación Bizi',i:P.bike},
+ sin_sombra:{c:'#ea4335',n:'Zona sin sombra',i:P.sun},fresco:{c:'#0f9d8a',n:'Sitio fresco',i:P.snow},fuente_rota:{c:'#ea4335',n:'Fuente sin agua',i:P.drop},otro:{c:'#9334e6',n:'Otro aviso',i:P.info},lugar:{c:'#5f6368',n:'Lugar',i:P.pin},poi:{c:'#5f6368',n:'Sitio de interés',i:P.star}};
+const REFCATS=[[93,'civico'],[35,'biblioteca'],[53,'museo'],[92,'mayores'],[1600,'comercial'],[157,'comercial'],[140,'piscina'],[167,'piscina'],[1040,'aseo']];
+const BARRIOS=[['Delicias',41.6480,-0.9080,1.6],['San José',41.6400,-0.8720,1.3],['Las Fuentes',41.6460,-0.8600,1.1],['Centro',41.6505,-0.8830,1.4],['Casco Histórico',41.6545,-0.8800,1.2],['Torrero',41.6300,-0.8780,0.6],['Oliver',41.6420,-0.9280,0.5],['Actur',41.6735,-0.8920,0.3],['Universidad',41.6420,-0.9040,0.9],['La Almozara',41.6610,-0.9030,0.4],['Arrabal',41.6650,-0.8770,0.5],['Valdespartera',41.6190,-0.9180,0.2],['Parque Grande',41.6340,-0.9010,-1.4],['Parque del Agua',41.6700,-0.9100,-1.0]];
+const CONSEJOS={es:['Bebe agua a menudo, aunque no tengas sed.','Evita salir entre las 12:00 y las 18:00.','Busca la sombra y lleva gorra o sombrero.','Ropa ligera, holgada y de colores claros.','Cierra persianas de día y ventila por la noche.','Comidas ligeras: fruta, verdura, gazpacho.','Si te mareas o te duele la cabeza, ve a un sitio fresco y llama al 112 si no mejora.','Pregunta por tus vecinos mayores o que viven solos.'],en:['Drink water often, even if you are not thirsty.','Avoid going out between 12:00 and 18:00.','Stay in the shade and wear a hat.','Light, loose, light-coloured clothes.','Close the blinds by day and ventilate at night.','Light meals: fruit, vegetables, gazpacho.','If you feel dizzy or have a headache, go somewhere cool and call 112 if it does not improve.','Check on elderly neighbours or those living alone.']};
+
+/* ================= MAPA ================= */
+const map=L.map('map',{zoomControl:false,attributionControl:true,preferCanvas:false,minZoom:11,maxBounds:[[41.45,-1.25],[41.85,-0.55]]}).setView([CENTER.lat,CENTER.lng],15);
 map.attributionControl.setPrefix(false);
+const canvas=L.canvas({padding:.3});
 const DARK=matchMedia('(prefers-color-scheme: dark)').matches;
 const hasGL=(()=>{try{const c=document.createElement('canvas');return !!(window.maplibregl&&L.maplibreGL&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}})();
-const esri=(svc,o={})=>L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/'+svc+'/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:19,...o});
+const esri=(svc,o={})=>L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/'+svc+'/MapServer/tile/{z}/{y}/{x}',{maxZoom:20,maxNativeZoom:19,...o});
 const tiles={
  mapa:hasGL?L.maplibreGL({style:'https://tiles.openfreemap.org/styles/'+(DARK?'dark':'liberty'),attribution:'© OpenFreeMap · © OpenStreetMap'}):L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}),
  sat:L.layerGroup([esri('World_Imagery',{attribution:'© Esri, Maxar'}),esri('Reference/World_Transportation',{opacity:.9}),esri('Reference/World_Boundaries_and_Places')])
 };
 let baseKey=store.get('zf_base','mapa');tiles[baseKey].addTo(map);
-/* Mapa de respaldo: si los mapas reales no cargan (vista previa o sin conexión) */
-let tileErr=0,fallback=null;
-const onTileErr=()=>{if(++tileErr>3&&!fallback)drawFallback()};
-tiles.mapa.on?.('tileerror',onTileErr);tiles.sat.eachLayer(l=>l.on('tileerror',onTileErr));
-function drawFallback(){const dark=matchMedia('(prefers-color-scheme: dark)').matches;$('#map').style.background=dark?'#1f2a2e':'#f2efe9';fallback=L.layerGroup().addTo(map);
- const W=dark?'#2f6f85':'#a5d5e6',RD=dark?'#3a474c':'#ffffff',RC=dark?'#2a3437':'#dfd9cf';
- const RIOS=[[9,[[41.6745,-0.95],[41.674,-0.93],[41.671,-0.918],[41.666,-0.905],[41.662,-0.895],[41.6595,-0.885],[41.6578,-0.878],[41.6585,-0.872],[41.662,-0.865],[41.663,-0.855],[41.658,-0.84]]],[4,[[41.615,-0.895],[41.628,-0.892],[41.638,-0.886],[41.644,-0.88],[41.649,-0.872],[41.6545,-0.868],[41.66,-0.866]]],[3,[[41.62,-0.95],[41.63,-0.92],[41.634,-0.905],[41.63,-0.885],[41.629,-0.87],[41.633,-0.85],[41.64,-0.83]]]];
- const CALLES=[[[41.6505,-0.8805],[41.646,-0.887]],[[41.646,-0.887],[41.64,-0.8935],[41.6345,-0.897]],[[41.6475,-0.882],[41.6415,-0.8835],[41.635,-0.883]],[[41.646,-0.887],[41.651,-0.892],[41.656,-0.8945]],[[41.6505,-0.8812],[41.6555,-0.887],[41.6575,-0.889]],[[41.6505,-0.8805],[41.652,-0.876],[41.6545,-0.873]],[[41.651,-0.896],[41.6495,-0.905],[41.649,-0.915]],[[41.656,-0.8945],[41.658,-0.91]],[[41.661,-0.871],[41.665,-0.866],[41.67,-0.86]],[[41.6575,-0.889],[41.665,-0.893],[41.672,-0.894]],[[41.6475,-0.882],[41.645,-0.872],[41.643,-0.862]]];
- CALLES.forEach(c=>{L.polyline(c,{color:RC,weight:9,interactive:false}).addTo(fallback);L.polyline(c,{color:RD,weight:6,interactive:false}).addTo(fallback)});
- RIOS.forEach(([w,p])=>L.polyline(p,{color:W,weight:w,interactive:false,lineCap:'round'}).addTo(fallback));
- [['Centro',41.6455,-0.8835],['Casco Histórico',41.6545,-0.8810],['Delicias',41.6520,-0.9120],['Actur',41.6770,-0.8930],['Arrabal',41.6655,-0.8790],['Torrero',41.6265,-0.8785],['Las Fuentes',41.6490,-0.8575],['San José',41.6365,-0.8660],['Universidad',41.6410,-0.9045],['Oliver',41.6390,-0.9310],['La Almozara',41.6640,-0.9000],['Río Ebro',41.6612,-0.8890]].forEach(b=>L.marker([b[1],b[2]],{interactive:false,keyboard:false,icon:L.divIcon({className:'',html:`<div style="font:500 12px Roboto,sans-serif;color:${b[0]==='Río Ebro'?(dark?'#7cc3d6':'#3b8fb0'):(dark?'#9aa0a6':'#6b6459')};white-space:nowrap;text-shadow:0 0 3px ${dark?'#1f2a2e':'#f2efe9'}${b[0]==='Río Ebro'?';font-style:italic':''}">${b[0]}</div>`,iconSize:null})}).addTo(fallback));
- fallback.eachLayer(l=>{l.bringToBack?.();l.setZIndexOffset?.(-1000)});
- toast('Vista previa: el mapa real y el satélite se ven al abrirla publicada en la web')}
-function setBase(k){map.removeLayer(tiles[baseKey]);baseKey=k;tiles[k].addTo(map);tiles[k].bringToBack?.();store.set('zf_base',k)}
+function setBase(k){map.removeLayer(tiles[baseKey]);baseKey=k;tiles[k].addTo(map);store.set('zf_base',k)}
+const gl=()=>baseKey==='mapa'&&hasGL&&tiles.mapa.getMaplibreMap?tiles.mapa.getMaplibreMap():null;
 
 const pinSvg=(c,path)=>`<svg viewBox="0 0 30 40" width="30" height="40"><path d="M15 39s13-13.2 13-23.5A13 13 0 0 0 2 15.5C2 25.8 15 39 15 39z" fill="${c}" stroke="#fff" stroke-width="1.5"/><g transform="translate(7.5,7.5) scale(.625)"><path d="${path}" fill="#fff"/></g></svg>`;
-const pinIcon=(c,path)=>L.divIcon({className:'',html:`<div class="pin">${pinSvg(c,path)}</div>`,iconSize:[30,40],iconAnchor:[15,39],popupAnchor:[0,-34]});
-const G={refugios:L.layerGroup(),fuentes:L.layerGroup(),parques:L.layerGroup(),sensores:L.layerGroup(),bici:L.layerGroup(),reportes:L.layerGroup()};
-const CHIPS=[['refugios','Refugios','refugio',1],['fuentes','Fuentes','fuente',1],['parques','Sombra','parque',1],['sensores','Temperatura',null,1],['bici','Ruta bici',null,0],['reportes','Reportes','sin_sombra',1]];
-$('#chips').innerHTML=CHIPS.map(c=>`<button class="chip ${c[3]?'on':''}" data-g="${c[0]}"><i style="background:${c[2]?CAT[c[2]].c:'#ea4335'}"><svg viewBox="0 0 24 24"><path fill="#fff" d="${c[2]?CAT[c[2]].i:'M15 13V5a3 3 0 0 0-6 0v8a5 5 0 1 0 6 0z'}"/></svg></i>${c[1]}</button>`).join('');
-CHIPS.forEach(c=>{if(c[3])G[c[0]].addTo(map)});
-$('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const g=G[b.dataset.g];b.classList.toggle('on');b.classList.contains('on')?g.addTo(map):map.removeLayer(g)};
+const pinIcon=(c,path)=>L.divIcon({className:'',html:`<div class="pin">${pinSvg(c,path)}</div>`,iconSize:[30,40],iconAnchor:[15,39]});
+const dotIcon=(c,path,sz=24)=>L.divIcon({className:'',html:`<div class="dot2" style="width:${sz}px;height:${sz}px;background:${c}"><svg viewBox="0 0 24 24"><path d="${path}"/></svg></div>`,iconSize:[sz,sz],iconAnchor:[sz/2,sz/2]});
+const G={refugios:L.layerGroup(),fuentes:L.layerGroup(),arboles:L.layerGroup(),transporte:L.layerGroup(),bici:L.layerGroup(),sensores:L.layerGroup(),reportes:L.layerGroup()};
+const CHIPS=[['refugios','c_ref',CAT.civico,1],['fuentes','c_fue',CAT.fuente,1],['arboles','c_arb',CAT.arbol,1],['transporte','c_tra',CAT.tram,0],['bici','c_biz',CAT.bizi,0],['sensores','c_tem',{c:'#ea4335',i:'M15 13V5a3 3 0 0 0-6 0v8a5 5 0 1 0 6 0z'},1],['reportes','c_rep',CAT.sin_sombra,1]];
+let chipOn=store.get('zf_chips',Object.fromEntries(CHIPS.map(c=>[c[0],!!c[3]])));
+function renderChips(){$('#chips').innerHTML=CHIPS.map(c=>`<button class="chip ${chipOn[c[0]]?'on':''}" data-g="${c[0]}"><i style="background:${c[2].c}"><svg viewBox="0 0 24 24"><path fill="#fff" d="${c[2].i}"/></svg></i>${t(c[1])}</button>`).join('')}
+CHIPS.forEach(c=>{if(chipOn[c[0]])G[c[0]].addTo(map)});
+$('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.g;chipOn[k]=!chipOn[k];store.set('zf_chips',chipOn);b.classList.toggle('on',chipOn[k]);chipOn[k]?G[k].addTo(map):map.removeLayer(G[k]);onLayerToggle(k)};
+function onLayerToggle(k){if(k==='arboles')loadTreesView();if(k==='transporte'){loadTransport();loadBusStopsView()}if(k==='bici')loadBizi();if(k==='arboles'&&chipOn.arboles&&map.getZoom()<17)toast(LANG==='en'?'Zoom in to see each tree':'Acerca el mapa para ver cada árbol')}
 
-PARQUES.forEach(p=>{L.circle([p.lat,p.lng],{radius:p.r,stroke:false,fillColor:'#34a853',fillOpacity:.18,interactive:false}).addTo(G.parques);L.marker([p.lat,p.lng],{icon:pinIcon(CAT.parque.c,CAT.parque.i)}).on('click',()=>placeCard({...p,k:'parque'})).addTo(G.parques)});
-REFUGIOS.forEach(r=>L.marker([r.lat,r.lng],{icon:pinIcon(CAT.refugio.c,CAT.refugio.i)}).on('click',()=>placeCard({...r,k:'refugio'})).addTo(G.refugios));
-const fMk={};FUENTES.forEach(f=>{fMk[f.id]=L.marker([f.lat,f.lng],{icon:pinIcon(CAT.fuente.c,CAT.fuente.i)}).on('click',()=>placeCard({...f,k:'fuente'})).addTo(G.fuentes)});
-const sMk={};const sIcon=s=>L.divIcon({className:'',html:`<div class="temp" style="background:${heat(s.t)}">${num(s.t)}°</div>`,iconSize:null,iconAnchor:[22,12]});
-SENSORES.forEach(s=>{sMk[s.id]=L.marker([s.lat,s.lng],{icon:sIcon(s)}).on('click',()=>openTab('calor',s.id)).addTo(G.sensores)});
-function alertTxt(){const t=Math.max(...SENSORES.map(x=>x.t)),lv=t>=38?['Aviso naranja','#f57c00']:t>=34?['Aviso amarillo','#f9ab00']:['Sin aviso','#1e8e3e'];$('#alert').innerHTML=`<span class="sun" style="background:${lv[1]}"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="#fff" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v3h-2zm0 19h2v3h-2zM1 11h3v2H1zm19 0h3v2h-3zM4.2 5.6l1.4-1.4 2.1 2.1-1.4 1.4zm12.1 12.1 1.4-1.4 2.1 2.1-1.4 1.4zM4.2 18.4l2.1-2.1 1.4 1.4-2.1 2.1zM16.3 6.3l2.1-2.1 1.4 1.4-2.1 2.1z"/></svg></span>${Math.round(t)}° <span class="lv">${lv[0]} · simulado</span>`}
-for(let i=1;i<BICI.length;i++)L.polyline([BICI[i-1].slice(0,2),BICI[i].slice(0,2)],{color:heat(BICI[i][2]),weight:7,lineCap:'round'}).bindTooltip(num(BICI[i][2])+' °C medidos en bici').addTo(G.bici);
-
-/* ===== Ubicación (real o simulada) ===== */
-let locMode=store.get('zf_loc','sim'),me=null,meMk=null,watchId=null,moving=false;
+/* ================= UBICACIÓN ================= */
+let locMode=store.get('zf_loc','sim'),me=null,meMk=null,watchId=null,moving=false,pickPt=null;
 function placeMe(ll,center){me={lat:ll.lat,lng:ll.lng};if(meMk)meMk.setLatLng(ll);else meMk=L.marker(ll,{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[20,20],iconAnchor:[10,10]}),zIndexOffset:1000,interactive:false}).addTo(map);if(center)map.setView(ll,Math.max(map.getZoom(),16))}
 function startLoc(){if(watchId!==null){navigator.geolocation.clearWatch(watchId);watchId=null}
  if(locMode==='sim'){placeMe(store.get('zf_sim',SIM_DEFAULT),false);return}
- if(!navigator.geolocation){toast('Tu navegador no da la ubicación; uso la simulada');locMode='sim';startLoc();return}
- let first=true;watchId=navigator.geolocation.watchPosition(p=>{const ll={lat:p.coords.latitude,lng:p.coords.longitude};if(first&&dist(ll,SIM_DEFAULT)>20000)toast('Estás fuera de Zaragoza: para probar, usa la ubicación simulada');placeMe(ll,first);first=false},
+ if(!navigator.geolocation){toast('Sin GPS: uso la ubicación simulada');locMode='sim';startLoc();return}
+ let first=true;watchId=navigator.geolocation.watchPosition(p=>{const ll={lat:p.coords.latitude,lng:p.coords.longitude};if(first&&dist(ll,CENTER)>20000)toast('Estás fuera de Zaragoza: para probar, usa la ubicación simulada');placeMe(ll,first);first=false},
   ()=>{toast('No se pudo obtener tu ubicación; uso la simulada');locMode='sim';store.set('zf_loc','sim');startLoc()},{enableHighAccuracy:true,maximumAge:10000})}
 startLoc();
 $('#locBtn').onclick=()=>{if(me)map.setView([me.lat,me.lng],17);else startLoc()};
-map.on('click',e=>{if(moving){moving=false;store.set('zf_sim',{lat:e.latlng.lat,lng:e.latlng.lng});placeMe(e.latlng,false);toast('Ubicación simulada movida')}else if(pickRep){pickRep=false;repLL=e.latlng;openTab('reportar')}});
 
-/* ===== Hoja inferior ===== */
+/* ================= HOJA INFERIOR ================= */
 const sheet=$('#sheet');let tab='explorar';
 function fabPos(){const nh=$('#nav').getBoundingClientRect().height;document.documentElement.style.setProperty('--navh',nh+'px');const sh=sheet.classList.contains('open')?sheet.getBoundingClientRect().height:0;$('#fabs').style.bottom=(sh+nh+12)+'px';$('#fabs').classList.toggle('hide',sh>innerHeight*.42)}
-function openSheet(t,html,mini){$('#sTitle').textContent=t;$('#sBody').innerHTML=html;sheet.classList.toggle('mini',!!mini);sheet.classList.remove('full');sheet.classList.add('open');$('#sBody').scrollTop=0;requestAnimationFrame(fabPos)}
+function openSheet(ti,html,mini){$('#sTitle').textContent=ti;$('#sBody').innerHTML=html;sheet.classList.toggle('mini',!!mini);sheet.classList.remove('full');sheet.classList.add('open');$('#sBody').scrollTop=0;requestAnimationFrame(fabPos)}
 function closeSheet(){sheet.classList.remove('open');route.clearLayers();setNav('explorar');setTimeout(fabPos,260)}
 $('#sClose').onclick=closeSheet;$('#handle').onclick=()=>{sheet.classList.toggle('full');requestAnimationFrame(fabPos)};
 {let sy=null;const st=e=>{sy=e.touches[0].clientY},en=e=>{if(sy==null)return;const dy=e.changedTouches[0].clientY-sy;sy=null;if(dy<-40)sheet.classList.add('full');else if(dy>50){sheet.classList.contains('full')?sheet.classList.remove('full'):closeSheet()}requestAnimationFrame(fabPos)};
-[$('#handle'),document.querySelector('.sheet .hd')].forEach(el=>{el.addEventListener('touchstart',st,{passive:true});el.addEventListener('touchend',en)})}
-function focusOn(lat,lng,z){map.setView([lat,lng],Math.max(map.getZoom(),z||16),{animate:false});requestAnimationFrame(()=>requestAnimationFrame(()=>{const h=sheet.classList.contains('open')?sheet.getBoundingClientRect().height:0;if(h)map.panBy([0,h/2-20],{animate:true})}))}
+ [$('#handle'),document.querySelector('.sheet .hd')].forEach(el=>{el.addEventListener('touchstart',st,{passive:true});el.addEventListener('touchend',en)})}
 new ResizeObserver(fabPos).observe(sheet);fabPos();
-function setNav(t){tab=t;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t))}
-function openTab(t,arg){setNav(t);if(t!=='ir')route.clearLayers();if(t==='explorar'){explore();return}({ir:()=>dirPanel(arg),calor:()=>calorPanel(arg),reportar:reportPanel,vecinos:vecinosPanel})[t]()}
-$('#alert').onclick=()=>openTab('calor');
+function focusOn(lat,lng,z){map.setView([lat,lng],Math.max(map.getZoom(),z||16),{animate:false});requestAnimationFrame(()=>requestAnimationFrame(()=>{const h=sheet.classList.contains('open')?sheet.getBoundingClientRect().height:0;if(h)map.panBy([0,h/2-20],{animate:true})}))}
+function setNav(x){tab=x;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===x))}
+function openTab(x,arg){setNav(x);if(x!=='ir')route.clearLayers();if(x==='explorar'){explore();return}({ir:()=>dirPanel(arg),calor:()=>calorPanel(),reportar:()=>reportPanel(arg),vecinos:vecinosPanel})[x]()}
 $('#nav').onclick=e=>{const b=e.target.closest('button');if(b)openTab(b.dataset.t)};
+$('#alert').onclick=()=>openTab('calor');
 
-/* ===== Tarjeta de lugar (estilo Maps) ===== */
-const ICON=(k)=>`<span class="ic" style="background:${CAT[k].c}"><svg viewBox="0 0 24 24"><path d="${CAT[k].i}"/></svg></span>`;
+/* ================= HTML DE AYUDA ================= */
+const ICON=k=>`<span class="ic" style="background:${CAT[k].c}"><svg viewBox="0 0 24 24"><path d="${CAT[k].i}"/></svg></span>`;
 const ROW=(path,html)=>`<div class="info-row"><svg viewBox="0 0 24 24"><path d="${path}"/></svg><div>${html}</div></div>`;
-const IC_CLOCK='M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm.5-13H11v6l5.2 3.2.8-1.3-4.5-2.7z',IC_ACC='M12 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm9 7h-6v13h-2v-6h-2v6H9V9H3V7h18z',IC_INFO='M11 7h2v2h-2zm0 4h2v6h-2zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20z';
-function hero(k,title,sub){const c=CAT[k].c;return `<div class="hero" style="background:linear-gradient(135deg,${c},${c}cc)"><span class="hi"><svg viewBox="0 0 24 24"><path d="${CAT[k].i}"/></svg></span><div><b>${esc(title)}</b><span>${esc(sub)}</span></div></div>`}
-function placeCard(p){const d=me?dist(me,p):null;let info='',pills=[],sub=CAT[p.k].n;
- if(d!=null)pills.push(`<span class="pill b">${fmtD(d)} · ${fmtT(d/1.25)} a pie</span>`);
- if(p.k==='refugio'){const o=isOpen(p);sub=p.t+' climatizado';pills.unshift(`<span class="pill ${o?'g':'r'}">${o?'Abierto ahora':'Cerrado ahora'}</span>`);if(p.a)pills.push('<span class="pill">Accesible</span>');info=ROW(IC_CLOCK,esc(hoursTxt(p)))+ROW(IC_ACC,p.a?'Rampa, baño y asiento':'Accesibilidad sin confirmar')}
- if(p.k==='parque'){sub='Zona de sombra y árboles';info=ROW(IC_INFO,'Buen sitio para descansar a la sombra en las horas de calor')}
- if(p.k==='fuente'){const ok=estado(p.id),n=reports.filter(r=>r.fuente_id===p.id&&r.tipo==='fuente_rota').length;sub='Agua potable';pills.unshift(`<span class="pill ${ok?'g':'r'}">${ok?'Funciona':'No funciona'}</span>`);info=ROW(IC_INFO,`${n} aviso${n===1?'':'s'} de avería de los vecinos`)}
- openSheet(p.n,`${hero(p.k,CAT[p.k].n,sub)}<div class="pills">${pills.join('')}</div>
- <div class="actions"><button class="act pri" id="pcGo"><svg viewBox="0 0 24 24"><path d="m21.7 11.3-9-9a1 1 0 0 0-1.4 0l-9 9a1 1 0 0 0 0 1.4l9 9a1 1 0 0 0 1.4 0l9-9a1 1 0 0 0 0-1.4zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5-3.5 3.5z"/></svg>Cómo llegar</button>
- ${p.k==='fuente'?'<button class="act" id="pcKo">No funciona</button><button class="act" id="pcOk">Funciona</button>':''}
- <button class="act" id="pcRep">Reportar algo aquí</button></div>${info}`,true);focusOn(p.lat,p.lng);
- $('#pcGo').onclick=()=>openTab('ir',{n:p.n,lat:p.lat,lng:p.lng});
- $('#pcRep').onclick=()=>{repLL={lat:p.lat,lng:p.lng};openTab('reportar')};
- if(p.k==='fuente'){$('#pcKo').onclick=async()=>{await addReport({tipo:'fuente_rota',fuente_id:p.id,lat:p.lat,lng:p.lng,texto:''});placeCard(p)};$('#pcOk').onclick=async()=>{await addReport({tipo:'fuente_ok',fuente_id:p.id,lat:p.lat,lng:p.lng,texto:''});placeCard(p)}}}
+const hero=(k,title,sub)=>{const c=CAT[k].c;return `<div class="hero" style="background:linear-gradient(135deg,${c},${c}cc)"><span class="hi"><svg viewBox="0 0 24 24"><path d="${CAT[k].i}"/></svg></span><div><b>${esc(title)}</b><span>${esc(sub)}</span></div></div>`};
+const distPill=p=>me?`<span class="pill b">${fmtD(dist(me,p))} · ${fmtT(dist(me,p)/1.25)} ${t('walk')}</span>`:'';
+const gmapsTransit=p=>`https://www.google.com/maps/dir/?api=1&${me?'origin='+me.lat.toFixed(6)+','+me.lng.toFixed(6)+'&':''}destination=${p.lat.toFixed(6)},${p.lng.toFixed(6)}&travelmode=transit`;
+function actions(p,extra=''){return `<div class="actions"><button class="act pri" data-a="go"><svg viewBox="0 0 24 24"><path d="m21.7 11.3-9-9a1 1 0 0 0-1.4 0l-9 9a1 1 0 0 0 0 1.4l9 9a1 1 0 0 0 1.4 0l9-9a1 1 0 0 0 0-1.4zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5-3.5 3.5z"/></svg>${t('howto')}</button><a class="act" href="${gmapsTransit(p)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="${P.tram}"/></svg>${t('transit')}</a>${extra}<button class="act" data-a="rep">${t('report_here')}</button></div>`}
+function bindActions(p){$('#sBody').querySelectorAll('[data-a=go]').forEach(b=>b.onclick=()=>openTab('ir',{n:p.n,lat:p.lat,lng:p.lng}));$('#sBody').querySelectorAll('[data-a=rep]').forEach(b=>b.onclick=()=>{pickPt={lat:p.lat,lng:p.lng};openTab('reportar')})}
 
-/* ===== Explorar / buscar ===== */
-const LOCAL=[...REFUGIOS.map(x=>({...x,k:'refugio'})),...PARQUES.map(x=>({...x,k:'parque'})),...FUENTES.map(x=>({...x,k:'fuente',n:'Fuente · '+x.n}))];
-const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-function rowsHtml(arr){return arr.map((p,i)=>`<li data-i="${i}">${ICON(p.k)}<div><b>${esc(p.n)}</b><span class="meta">${esc(p.sub||CAT[p.k].n)}${p.k==='refugio'?(isOpen(p)?' · Abierto':' · Cerrado'):''}</span></div><span class="r">${me?fmtD(dist(me,p)):''}</span></li>`).join('')}
-function listInto(el,arr){el.innerHTML=rowsHtml(arr);el.onclick=e=>{const li=e.target.closest('li');if(li)placeCard(arr[+li.dataset.i])}}
-function explore(){const near=[...LOCAL].filter(p=>p.k!=='fuente').sort((a,b)=>me?dist(me,a)-dist(me,b):0).slice(0,8),open=REFUGIOS.filter(r=>isOpen(r)).length;
- openSheet('Sitios frescos cerca',`<div class="pills"><span class="pill ${open?'g':'r'}">${open} refugio${open===1?'':'s'} abierto${open===1?'':'s'} ahora</span><span class="pill">${FUENTES.filter(f=>estado(f.id)).length} fuentes con agua</span></div><ul class="list" id="exList"></ul><p class="meta">Ubicaciones aproximadas de prueba.</p>`);listInto($('#exList'),near)}
-let searchSeq=0;
-async function doSearch(q){if(!q.trim())return;route.clearLayers();setNav('explorar');const n=norm(q);const loc=LOCAL.filter(p=>norm(p.n).includes(n));
- openSheet('Resultados',`<ul class="list" id="resLoc"></ul><ul class="list" id="resWeb"><li class="meta" style="cursor:default">Buscando direcciones en Zaragoza…</li></ul>`);listInto($('#resLoc'),loc);
- const my=++searchSeq;try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=8&countrycodes=es&bounded=1&viewbox=-1.02,41.72,-0.78,41.58&accept-language=es&q='+encodeURIComponent(q));const j=await r.json();if(my!==searchSeq)return;
-  const web=j.map(x=>({n:x.name||x.display_name.split(',')[0],sub:x.display_name.split(',').slice(1,3).join(',').trim(),lat:+x.lat,lng:+x.lon,k:'lugar',web:true}));
-  const el=$('#resWeb');if(!el)return;if(!web.length&&!loc.length){el.innerHTML='<li class="meta" style="cursor:default">Sin resultados en Zaragoza</li>';return}
-  el.innerHTML=rowsHtml(web);el.onclick=e=>{const li=e.target.closest('li');if(!li)return;const p=web[+li.dataset.i];dropPin(p)}}
- catch(e){const el=$('#resWeb');if(el)el.innerHTML='<li class="meta" style="cursor:default">Sin conexión para buscar direcciones</li>'}}
-let dropMk=null;function dropPin(p){if(dropMk)map.removeLayer(dropMk);dropMk=L.marker([p.lat,p.lng],{icon:pinIcon('#ea4335','M12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z')}).addTo(map);
- openSheet(p.n,`<div class="meta">${esc(p.sub||'')}</div><div class="pills">${me?`<span class="pill b">${fmtD(dist(me,p))} · ${fmtT(dist(me,p)/1.25)} a pie</span>`:''}</div><div class="actions"><button class="act pri" id="dpGo">Cómo llegar</button><button class="act" id="dpRep">Reportar algo aquí</button></div>`,true);
- focusOn(p.lat,p.lng,17);$('#dpGo').onclick=()=>openTab('ir',p);$('#dpRep').onclick=()=>{repLL={lat:p.lat,lng:p.lng};openTab('reportar')}}
-$('#searchForm').onsubmit=e=>{e.preventDefault();$('#q').blur();doSearch($('#q').value)};
-let qT;$('#q').addEventListener('input',e=>{clearTimeout(qT);qT=setTimeout(()=>sugg(e.target.value),150)});
-function sugg(v){if(v.trim().length<2){if(!v.trim())explore();return}route.clearLayers();setNav('explorar');const n=norm(v);const loc=LOCAL.filter(p=>norm(p.n).includes(n)).slice(0,8);openSheet('Sugerencias',`<ul class="list" id="sug"></ul><p class="meta">Pulsa buscar para encontrar cualquier calle o dirección.</p>`);listInto($('#sug'),loc)}
+/* ================= REFUGIOS (datos del Ayuntamiento) ================= */
+let REFUGIOS=[];
+async function loadRefugios(){const seen=new Set(),out=[];
+ await Promise.all(REFCATS.map(async([id,k])=>{try{const j=await getJSON(ZGZ+'equipamiento/category/'+id+'.json?srsname=wgs84',{ttl:7*864e5});(j.equipamiento||[]).forEach(e=>{const c=e.geometry&&e.geometry.coordinates;if(!c||seen.has(e.id))return;const p={id:'e'+e.id,n:String(e.title||'').trim(),k,lat:+c[1],lng:+c[0],dir:e.calle||'',tel:e.tel&&e.tel.tel||'',url:'https://www.zaragoza.es/sede/servicio/equipamiento/'+e.id};if(dist(p,CENTER)>16000)return;seen.add(e.id);out.push(p)})}catch(err){}}));
+ REFUGIOS=out;G.refugios.clearLayers();
+ REFUGIOS.forEach(r=>L.marker([r.lat,r.lng],{icon:CAT[r.k].ref?pinIcon(CAT[r.k].c,CAT[r.k].i):dotIcon(CAT[r.k].c,CAT[r.k].i,22)}).on('click',()=>refCard(r)).addTo(G.refugios));
+ if(!REFUGIOS.length)toast('No se pudieron cargar los refugios del Ayuntamiento');if(tab==='explorar'&&sheet.classList.contains('open'))explore()}
+function refCard(r){openSheet(r.n,`${hero(r.k,CAT[r.k].n,r.dir)}<div class="pills">${distPill(r)}${CAT[r.k].ref?'<span class="pill g">Climatizado / fresco</span>':''}</div>${actions(r)}
+ ${r.dir?ROW(P.pin,esc(r.dir)):''}${r.tel?ROW('M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z',`<a href="tel:${esc(r.tel.replace(/\s/g,''))}">${esc(r.tel)}</a>`):''}
+ ${ROW(P.info,`Horario y aforo: <a href="${esc(r.url)}" target="_blank" rel="noopener">ficha oficial del Ayuntamiento</a>`)}`,true);bindActions(r);focusOn(r.lat,r.lng)}
 
-/* ===== Cómo llegar: ruta fresca vs rápida (rutas reales a pie) ===== */
-const route=L.layerGroup().addTo(map);let routes=[],dest=null,selR=0;
+/* ================= FUENTES (oficiales + vecinos) ================= */
+let FUENTES=[];
+async function loadFuentes(){try{const j=await getJSON(WFS+'infraestructuraverde:fuente_agua_potable',{ttl:7*864e5,accept:false});
+ FUENTES=j.features.filter(f=>f.geometry).map(f=>({id:'f'+(f.properties.codigo||f.id),n:(f.properties.ubicacion||'Fuente').replace(/^Z\.V\.\s*/,''),vial:f.properties.vial||'',serv:f.properties.en_servicio!==false,lat:f.geometry.coordinates[1],lng:f.geometry.coordinates[0],k:'fuente'}))}catch(e){toast('No se pudieron cargar las fuentes oficiales')}drawFuentes()}
+function userFountains(){return activeReports().filter(r=>r.tipo==='fuente_nueva'||r.tipo==='rellena').map(r=>({id:r.id,n:r.nombre||(r.tipo==='rellena'?'Rellena tu botella':'Fuente añadida por vecinos'),lat:r.lat,lng:r.lng,k:r.tipo==='rellena'?'rellena':'fuente_vecinos',rep:r}))}
+function drawFuentes(){G.fuentes.clearLayers();[...FUENTES,...userFountains()].forEach(f=>{const ok=f.k!=='fuente'||(f.serv&&estado(f.id));L.marker([f.lat,f.lng],{icon:dotIcon(ok?CAT[f.k].c:'#ea4335',P.drop,map.getZoom()>=16?24:16)}).on('click',()=>fuenteCard(f)).addTo(G.fuentes)})}
+map.on('zoomend',()=>{const z=map.getZoom();if((z>=16)!==(lastZ>=16))drawFuentes();lastZ=z});let lastZ=map.getZoom();
+function fuenteCard(f){const isOff=f.k==='fuente';const ok=isOff?(f.serv&&estado(f.id)):true;const rotas=reports.filter(r=>r.fuente_id===f.id&&r.tipo==='fuente_rota');
+ openSheet(f.n,`${hero(f.k,CAT[f.k].n,isOff?(f.vial||'Datos oficiales del Ayuntamiento').replace(/\(\d+\)/,''):'Añadida por vecinos')}<div class="pills">${isOff?`<span class="pill ${ok?'g':'r'}">${ok?'Funciona':'Avisada como sin agua'}</span>`:''}${distPill(f)}</div>
+ ${actions(f,isOff?`<button class="act" id="fKo">No funciona</button><button class="act" id="fOk">Funciona</button>`:'')}
+ ${isOff?ROW(P.info,`${rotas.length} aviso${rotas.length===1?'':'s'} de avería de vecinos${!ok?` · <a href="#" id="fAyto">Avisar al Ayuntamiento</a>`:''}`):votesHtml(f.rep)}`,true);bindActions(f);focusOn(f.lat,f.lng);
+ if(isOff){$('#fKo').onclick=async()=>{if(await addReport({tipo:'fuente_rota',fuente_id:f.id,lat:f.lat,lng:f.lng,texto:''})){fuenteCard(f);askAyto(`Fuente de agua potable sin funcionar: ${f.n} (${f.vial}). Código ${f.id.slice(1)}. Coordenadas ${f.lat.toFixed(6)}, ${f.lng.toFixed(6)}.`)}};$('#fOk').onclick=async()=>{if(await addReport({tipo:'fuente_ok',fuente_id:f.id,lat:f.lat,lng:f.lng,texto:''}))fuenteCard(f)};const a=$('#fAyto');if(a)a.onclick=e=>{e.preventDefault();askAyto(`Fuente de agua potable sin funcionar: ${f.n} (${f.vial}). Código ${f.id.slice(1)}.`)}}
+ else bindVotes(f.rep,()=>fuenteCard(f))}
+
+/* ================= ÁRBOLES (inventario municipal, por zona visible) ================= */
+const TREES=new Map(),treeCells=new Set();let treeBusy=false;
+async function fetchTreesBBox(s,w,n,e){const j=await getJSON(WFS+'idezar_base:arboles_2022&propertyName=the_geom,ALTTOTAL,ESPECIE&bbox='+[w,s,e,n].map(x=>x.toFixed(5)).join(',')+',EPSG:4326',{accept:false,timeout:20000});j.features.forEach(f=>{if(!f.geometry)return;const id=f.id;if(!TREES.has(id))TREES.set(id,{lat:f.geometry.coordinates[1],lng:f.geometry.coordinates[0],h:parseFloat(f.properties.ALTTOTAL)||0,esp:f.properties.ESPECIE||''})})}
+async function ensureTrees(bounds){const C=.004,cells=[];for(let la=Math.floor(bounds.getSouth()/C);la<=Math.floor(bounds.getNorth()/C);la++)for(let lo=Math.floor(bounds.getWest()/C);lo<=Math.floor(bounds.getEast()/C);lo++){const k=la+':'+lo;if(!treeCells.has(k))cells.push([la,lo,k])}
+ if(cells.length>40)return false;
+ for(let i=0;i<cells.length;i+=6)await Promise.all(cells.slice(i,i+6).map(async([la,lo,k])=>{try{await fetchTreesBBox(la*C,lo*C,(la+1)*C,(lo+1)*C);treeCells.add(k)}catch(e){}}));return true}
+async function loadTreesView(){G.arboles.clearLayers();if(!chipOn.arboles||map.getZoom()<17||treeBusy)return;treeBusy=true;try{await ensureTrees(map.getBounds().pad(.1))}finally{treeBusy=false}
+ const b=map.getBounds().pad(.1),z=map.getZoom();const col=DARK?'#5bb974':'#2e7d32';
+ for(const tr of TREES.values()){if(!b.contains([tr.lat,tr.lng]))continue;L.circleMarker([tr.lat,tr.lng],{renderer:canvas,radius:Math.max(3,Math.min(9,(tr.h||5)/2))*(z>=18?1.4:1),color:'#fff',weight:1,fillColor:col,fillOpacity:.85}).on('click',()=>{openSheet(tr.esp||'Árbol',`${hero('arbol','Árbol del inventario municipal',tr.esp)}<div class="pills">${tr.h?`<span class="pill">${num(tr.h)} m de alto</span>`:''}${distPill(tr)}</div>${ROW(P.info,'Datos: inventario de arbolado del Ayuntamiento de Zaragoza.')}`,true)}).addTo(G.arboles)}}
+map.on('moveend',()=>{if(chipOn.arboles)loadTreesView();if(chipOn.transporte)loadBusStopsView()});
+
+/* ================= TRANVÍA Y BUS ================= */
+let tramLoaded=false,TRAM_STOPS=[],BUS_STOPS=[];
+async function loadTransport(){if(!chipOn.transporte)return;
+ if(!tramLoaded){try{const j=await getJSON(WFS+'movilidad:MU3_lineas_tranvia',{ttl:30*864e5,accept:false});L.geoJSON(j,{style:{color:'#c62828',weight:5,opacity:.85},interactive:false}).addTo(G.transporte);tramLoaded=true}catch(e){}}
+ try{const j=await getJSON(ZGZ+'urbanismo-infraestructuras/transporte-urbano/parada-tranvia.json?srsname=wgs84&rows=100',{timeout:12000});TRAM_STOPS=(j.result||[]).filter(s=>s.geometry).map(s=>({id:s.id,n:s.title,lat:s.geometry.coordinates[1],lng:s.geometry.coordinates[0],dest:s.destinos||[]}));
+  tramGroup.clearLayers();TRAM_STOPS.forEach(s=>L.marker([s.lat,s.lng],{icon:dotIcon(CAT.tram.c,P.tram,24),zIndexOffset:200}).on('click',()=>tramCard(s.id)).addTo(tramGroup))}catch(e){}
+ try{const j=await getJSON(ZGZ+'urbanismo-infraestructuras/transporte-urbano/poste-autobus.json?srsname=wgs84&rows=2000',{ttl:7*864e5});BUS_STOPS=(j.result||[]).filter(s=>s.geometry).map(s=>({id:s.id,n:s.title,lat:s.geometry.coordinates[1],lng:s.geometry.coordinates[0],link:s.link}));loadBusStopsView()}catch(e){}}
+const tramGroup=L.layerGroup().addTo(G.transporte),busGroup=L.layerGroup().addTo(G.transporte);
+function loadBusStopsView(){busGroup.clearLayers();if(!chipOn.transporte||map.getZoom()<16)return;const b=map.getBounds().pad(.1);BUS_STOPS.forEach(s=>{if(b.contains([s.lat,s.lng]))L.marker([s.lat,s.lng],{icon:dotIcon(CAT.bus.c,P.bus,20)}).on('click',()=>busCard(s)).addTo(busGroup)})}
+function tramCard(id){const s=TRAM_STOPS.find(x=>x.id===id);if(!s)return;const rows=s.dest.length?s.dest.map(d=>`<li style="cursor:default">${ICON('tram')}<div><b>${esc(d.linea)} → ${esc(d.destino)}</b><span class="meta">Tiempo real</span></div><span class="r" style="font-size:16px;color:var(--ok);font-weight:500">${esc(d.minutos)} min</span></li>`).join(''):'<li class="meta" style="cursor:default">Sin datos de paso ahora</li>';
+ openSheet(s.n,`${hero('tram','Parada de tranvía','Línea 1')}<div class="pills">${distPill(s)}</div><ul class="list">${rows}</ul>${actions(s)}`,true);bindActions(s);focusOn(s.lat,s.lng)}
+setInterval(()=>{if(chipOn.transporte)loadTransport().then(()=>{const h=$('#sTitle').textContent;const s=TRAM_STOPS.find(x=>x.n===h);if(s&&sheet.classList.contains('open'))tramCard(s.id)})},60000);
+async function busCard(s){const code=String(s.id).replace('tuzsa-','');openSheet(s.n.replace(/^\(\d+\)\s*/,''),`${hero('bus','Parada de bus · '+code,(s.n.match(/Líneas:\s*(.*)$/)||[])[1]?'Líneas: '+s.n.match(/Líneas:\s*(.*)$/)[1]:'')}<div class="pills">${distPill(s)}</div><ul class="list" id="busRT"><li class="meta" style="cursor:default">Consultando tiempos de paso…</li></ul>${actions(s,`<a class="act" href="${esc(s.link||'#')}" target="_blank" rel="noopener">Tiempos (Avanza)</a>`)}`,true);bindActions(s);focusOn(s.lat,s.lng);
+ try{const j=await getJSON(ZGZ+'urbanismo-infraestructuras/transporte-urbano/poste-autobus/'+s.id+'.json?srsname=wgs84',{timeout:8000});const d=j.destinos||[];const el=$('#busRT');if(el)el.innerHTML=d.length?d.map(x=>`<li style="cursor:default">${ICON('bus')}<div><b>${esc(x.linea)} → ${esc(x.destino)}</b><span class="meta">${esc(x.primero||'')}</span></div><span class="r">${esc(x.segundo||'')}</span></li>`).join(''):'<li class="meta" style="cursor:default">Sin datos de paso ahora</li>'}
+ catch(e){const el=$('#busRT');if(el)el.innerHTML='<li class="meta" style="cursor:default">El servicio de tiempos no responde. Usa «Tiempos (Avanza)».</li>'}}
+
+/* ================= BIZI ================= */
+let biziT=0;
+async function loadBizi(){if(!chipOn.bici)return;try{const j=await getJSON('https://api.citybik.es/v2/networks/bizi',{timeout:12000,accept:false});G.bici.clearLayers();(j.network.stations||[]).forEach(s=>{const st={n:s.name.replace(/^\d+-/,''),lat:s.latitude,lng:s.longitude,b:s.free_bikes,e:s.empty_slots,addr:s.extra&&s.extra.address||''};L.marker([st.lat,st.lng],{icon:L.divIcon({className:'',html:`<div class="bz ${st.b?'':'empty'}">${st.b}</div>`,iconSize:[26,26],iconAnchor:[13,13]})}).on('click',()=>{openSheet(st.n,`${hero('bizi','Estación Bizi Zaragoza',st.addr)}<div class="pills"><span class="pill ${st.b?'g':'r'}">${st.b} bicis</span><span class="pill">${st.e} huecos</span>${distPill(st)}</div><p class="meta">Datos en directo (CityBikes). Se actualizan cada 2 minutos.</p>${actions(st)}`,true);bindActions(st)}).addTo(G.bici)})}catch(e){toast('No se pudieron cargar las estaciones Bizi')}}
+setInterval(()=>{if(chipOn.bici)loadBizi()},120000);
+
+/* ================= SITIOS DE INTERÉS DEL MAPA (tocables) ================= */
+map.on('click',e=>{
+ if(moving){moving=false;store.set('zf_sim',{lat:e.latlng.lat,lng:e.latlng.lng});placeMe(e.latlng,false);toast('Ubicación simulada movida');return}
+ if(picking){const cb=picking;picking=null;cb(e.latlng);return}
+ const m=gl();if(!m)return;const pt=m.project([e.latlng.lng,e.latlng.lat]);let fs=[];
+ try{fs=m.queryRenderedFeatures([[pt.x-12,pt.y-12],[pt.x+12,pt.y+12]]).filter(f=>f.properties&&f.properties.name&&/poi|transit|station|aerodrome|airport/.test(f.layer.id))}catch(err){}
+ if(!fs.length)return;const f=fs[0],pr=f.properties,c=f.geometry.type==='Point'?f.geometry.coordinates:[e.latlng.lng,e.latlng.lat];
+ const p={n:pr['name:es']||pr.name,lat:c[1],lng:c[0]};const sub=[pr.class,pr.subclass].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join(' · ').replace(/_/g,' ');
+ openSheet(p.n,`${hero('poi','Sitio de interés',sub||'')}<div class="pills">${distPill(p)}</div>${actions(p,`<a class="act" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.n+' Zaragoza')}" target="_blank" rel="noopener">Ver en Google Maps</a>`)}`,true);bindActions(p)});
+let picking=null;
+
+/* ================= TEMPERATURA REAL (Open-Meteo) Y AVISOS ================= */
+let METEO=null;
+async function loadMeteo(){try{METEO=await getJSON('https://api.open-meteo.com/v1/forecast?latitude=41.65&longitude=-0.88&current=temperature_2m,apparent_temperature&hourly=temperature_2m,apparent_temperature&daily=temperature_2m_max&timezone=Europe%2FMadrid&forecast_days=3',{ttl:15*6e4,accept:false})}catch(e){}renderTemps();checkAlerts()}
+function tempAtDate(d){if(!METEO)return null;const k=d.toLocaleString('sv-SE',{timeZone:'Europe/Madrid'}).slice(0,13).replace(' ','T')+':00';const i=METEO.hourly.time.indexOf(k);return i>=0?METEO.hourly.temperature_2m[i]:METEO.current.temperature_2m}
+function nowTemp(){return METEO?METEO.current.temperature_2m:null}
+function level(max){return max>=44?['Aviso rojo','#c5221f',3]:max>=40?['Aviso naranja','#f57c00',2]:max>=37?['Aviso amarillo','#f9ab00',1]:['Sin aviso','#1e8e3e',0]}
+const sMk={};
+function renderTemps(){const t0=nowTemp();G.sensores.clearLayers();
+ if(t0==null){$('#alert').innerHTML='<span class="sun" style="background:#9aa0a6"></span>Sin datos';return}
+ const max=METEO.daily.temperature_2m_max[0],lv=level(max);
+ $('#alert').innerHTML=`<span class="sun" style="background:${lv[1]}"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="#fff" d="${P.sun}"/></svg></span>${Math.round(t0)}° <span class="lv">${LANG==='en'?'max':'máx'} ${Math.round(max)}° · ${lv[0]}</span>`;
+ const isl=islandFactor(new Date());BARRIOS.forEach(b=>{const tv=+(t0+b[3]*isl).toFixed(1);sMk[b[0]]=L.marker([b[1],b[2]],{icon:L.divIcon({className:'',html:`<div class="temp" style="background:${heat(tv)}">${num(tv)}°</div>`,iconSize:null,iconAnchor:[20,12]})}).on('click',()=>openTab('calor')).addTo(G.sensores)})}
+function islandFactor(d){const h=d.getHours();return h>=12&&h<=21?1:h>=22||h<=6?1.4:.6}
+async function checkAlerts(){if(!METEO||!store.get('zf_alerts',false))return;const max=METEO.daily.temperature_2m_max[0],lv=level(max);const today=new Date().toDateString();if(lv[2]<1||store.get('zf_alert_day','')===today)return;
+ try{if(Notification.permission!=='granted')return;const reg=await navigator.serviceWorker?.getRegistration();const body=`Hoy se esperan ${Math.round(max)} °C en Zaragoza. Abre Zaragoza Fresca para ver refugios y fuentes cerca.`;if(reg)reg.showNotification('Zaragoza Fresca · '+lv[0],{body,icon:'icon-192.png',tag:'calor'});else new Notification('Zaragoza Fresca · '+lv[0],{body});store.set('zf_alert_day',today)}catch(e){}}
+
+/* ================= POSICIÓN DEL SOL Y SOMBRA REAL ================= */
+function sunPos(date,lat,lng){const rad=Math.PI/180,d=date.valueOf()/864e5-0.5+2440588-2451545;const M=rad*(357.5291+0.98560028*d),C=rad*(1.9148*Math.sin(M)+0.02*Math.sin(2*M)+0.0003*Math.sin(3*M)),Lm=M+C+rad*102.9372+Math.PI;const e=rad*23.4397,dec=Math.asin(Math.sin(e)*Math.sin(Lm)),ra=Math.atan2(Math.sin(Lm)*Math.cos(e),Math.cos(Lm));const th=rad*(280.16+360.9856235*d)-rad*-lng,H=th-ra,phi=rad*lat;
+ const alt=Math.asin(Math.sin(phi)*Math.sin(dec)+Math.cos(phi)*Math.cos(dec)*Math.cos(H));const az=Math.atan2(Math.sin(H),Math.cos(H)*Math.sin(phi)-Math.tan(dec)*Math.cos(phi))+Math.PI;return{alt,az}} // az: desde el norte, sentido horario
+function buildingsNear(bounds){const m=gl();if(!m)return null;let fs=[];try{fs=m.querySourceFeatures('openmaptiles',{sourceLayer:'building'})}catch(e){return null}
+ const out=[];for(const f of fs){const h=+(f.properties.render_height||f.properties.height||0)||9;const polys=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.type==='MultiPolygon'?f.geometry.coordinates:[];for(const pg of polys){const ring=pg[0];let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const[x,y]of ring){if(x<a)a=x;if(x>b)b=x;if(y<c)c=y;if(y>d)d=y}if(b<bounds.getWest()||a>bounds.getEast()||d<bounds.getSouth()||c>bounds.getNorth())continue;out.push({ring,h,a,b,c,d})}}return out}
+function inRing(x,y,r){let ins=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const xi=r[i][0],yi=r[i][1],xj=r[j][0],yj=r[j][1];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))ins=!ins}return ins}
+async function shadeOf(coords,date){
+ const sp=sunPos(date,CENTER.lat,CENTER.lng);if(sp.alt<=0.03)return{pct:100,night:true};
+ const pts=[];for(let i=1;i<coords.length;i++){const a=coords[i-1],b=coords[i],seg=dist(a,b),n=Math.max(1,Math.round(seg/12));for(let k=0;k<n;k++)pts.push({lat:a.lat+(b.lat-a.lat)*k/n,lng:a.lng+(b.lng-a.lng)*k/n,w:seg/n})}
+ const B=L.latLngBounds(coords.map(c=>[c.lat,c.lng])).pad(.05);
+ try{await ensureTrees(B)}catch(e){}
+ const blds=buildingsNear(B.pad(.1));const tanA=Math.tan(sp.alt),dx=Math.sin(sp.az),dy=Math.cos(sp.az);const mLat=1/111320,mLng=1/(111320*Math.cos(CENTER.lat*Math.PI/180));
+ const trees=[...TREES.values()].filter(tr=>B.contains([tr.lat,tr.lng]));
+ let tot=0,sh=0,bySun=0,byTree=0;
+ for(const p of pts){tot+=p.w;let s=false;
+  for(const tr of trees){if(Math.abs(tr.lat-p.lat)>0.0001||Math.abs(tr.lng-p.lng)>0.00013)continue;const r=Math.max(2.5,(tr.h||5)*0.45);if(dist(tr,p)<r+2){s=true;byTree+=p.w;break}}
+  if(!s&&blds){const maxL=Math.min(90,40/tanA);for(let l=4;l<=maxL&&!s;l+=4){const x=p.lng+dx*l*mLng,y=p.lat+dy*l*mLat,need=l*tanA;for(const bd of blds){if(bd.h<need||x<bd.a||x>bd.b||y<bd.c||y>bd.d)continue;if(inRing(x,y,bd.ring)){s=true;bySun+=p.w;break}}}}
+  if(s)sh+=p.w}
+ return{pct:tot?Math.round(sh/tot*100):0,trees:byTree,bld:bySun,hasB:!!blds,alt:sp.alt}}
+
+/* ================= CÓMO LLEGAR ================= */
+const route=L.layerGroup().addTo(map);let routes=[],dest=null,selR=0,depart=null;
+const departDate=()=>{if(!depart)return new Date();const[h,m]=depart.split(':').map(Number),d=new Date();d.setHours(h,m,0,0);if(d<new Date(Date.now()-6e4))d.setDate(d.getDate()+1);return d};
 function fakeRoute(pts){const coords=[];let d=0;for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];d+=dist(a,b);for(let k=0;k<=12;k++)coords.push({lat:a.lat+(b.lat-a.lat)*k/12,lng:a.lng+(b.lng-a.lng)*k/12})}d*=1.3;return[{coords,d,s:d/1.25,approx:true}]}
-async function osrm(pts){try{return await osrmReal(pts)}catch(e){return fakeRoute(pts)}}
-async function osrmReal(pts){const u='https://routing.openstreetmap.de/routed-foot/route/v1/foot/'+pts.map(p=>p.lng.toFixed(6)+','+p.lat.toFixed(6)).join(';')+'?overview=full&geometries=geojson'+(pts.length===2?'&alternatives=true':'');const r=await fetch(u);const j=await r.json();if(j.code!=='Ok')throw new Error(j.code);return j.routes.map(x=>({coords:x.geometry.coordinates.map(c=>({lat:c[1],lng:c[0]})),d:x.distance,s:x.distance/1.25}))}
-function shadeOf(coords){let tot=0,sh=0;for(let i=1;i<coords.length;i++){const a=coords[i-1],b=coords[i],seg=dist(a,b),m={lat:(a.lat+b.lat)/2,lng:(a.lng+b.lng)/2};tot+=seg;if(PARQUES.some(p=>dist(p,m)<p.r+40))sh+=seg}return tot?Math.round(sh/tot*100):0}
-function fountainsOn(coords){return FUENTES.filter(f=>estado(f.id)&&coords.some((c,i)=>i%3===0&&dist(c,f)<60)).length}
+async function osrm(pts){try{const u='https://routing.openstreetmap.de/routed-foot/route/v1/foot/'+pts.map(p=>p.lng.toFixed(6)+','+p.lat.toFixed(6)).join(';')+'?overview=full&geometries=geojson'+(pts.length===2?'&alternatives=3':'');const j=await getJSON(u,{timeout:15000,accept:false});if(j.code!=='Ok')throw 0;return j.routes.map(x=>({coords:x.geometry.coordinates.map(c=>({lat:c[1],lng:c[0]})),d:x.distance,s:x.distance/1.25}))}catch(e){return fakeRoute(pts)}}
 function dirPanel(target){if(target)dest=target;
- const opts=[...REFUGIOS,...PARQUES].map((p,i)=>`<option value="${i}" ${dest&&dest.n===p.n?'selected':''}>${esc(p.n)}</option>`).join('');
- openSheet('Cómo llegar',`<div class="from-to"><i class="d" style="background:#1a73e8"></i><span>${locMode==='sim'?'Tu ubicación (simulada)':'Tu ubicación'}</span><i class="d" style="background:#ea4335"></i>
- ${dest&&!([...REFUGIOS,...PARQUES].some(p=>p.n===dest.n))?`<b>${esc(dest.n)}</b>`:`<select class="f" id="dSel" style="min-height:36px;padding:4px 8px"><option value="">Elige destino…</option>${opts}</select>`}</div>
- <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><span class="meta">Salir</span><div class="seg" style="margin:0;flex:1"><button id="dNow" class="${depart?'':'on'}">Ahora</button><button id="dLater" class="${depart?'on':''}">${depart?'A las '+depart:'Más tarde…'}</button></div><input type="time" id="dTime" class="f" style="width:110px;min-height:40px;${depart?'':'display:none'}" value="${depart||hhmm(new Date(Date.now()+3600e3))}"></div>
- <div id="rOut">${dest?'<p class="meta">Calculando rutas a pie…</p>':'<p class="meta">También puedes buscar cualquier calle arriba y pulsar «Cómo llegar».</p>'}</div>`);
- const sel=$('#dSel');if(sel)sel.onchange=()=>{if(sel.value==='')return;const p=[...REFUGIOS,...PARQUES][+sel.value];dest={n:p.n,lat:p.lat,lng:p.lng};dirPanel()};
- $('#dNow').onclick=()=>{depart=null;dirPanel()};$('#dLater').onclick=()=>{const t=$('#dTime');t.style.display='';t.focus();t.showPicker?.()};$('#dTime').onchange=e=>{depart=e.target.value||null;dirPanel()};
- if(dest)calcRoutes()}
+ openSheet(t('howto'),`<div class="from-to"><i class="d" style="background:#1a73e8"></i><span>${locMode==='sim'?t('your_loc_sim'):t('your_loc')}</span><i class="d" style="background:#ea4335"></i>${dest?`<b>${esc(dest.n)}</b>`:`<span class="meta">Busca arriba un destino o toca un sitio en el mapa</span>`}</div>
+ <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><span class="meta">${t('leave')}</span><div class="seg" style="margin:0;flex:1"><button id="dNow" class="${depart?'':'on'}">${t('now')}</button><button id="dLater" class="${depart?'on':''}">${depart?depart:t('later')}</button></div><input type="time" id="dTime" class="f" style="width:110px;min-height:40px;${depart?'':'display:none'}" value="${depart||hhmm(new Date(Date.now()+3600e3))}"></div>
+ <div id="bestH"></div><div id="rOut">${dest?'<p class="meta">Calculando rutas a pie y la sombra de cada una…</p>':''}</div>
+ ${dest?`<div class="actions"><a class="act" href="${gmapsTransit(dest)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="${P.tram}"/></svg>${t('transit')} (Google Maps)</a></div>`:''}`);
+ $('#dNow').onclick=()=>{depart=null;dirPanel()};$('#dLater').onclick=()=>{const x=$('#dTime');x.style.display='';x.focus();try{x.showPicker()}catch(e){}};$('#dTime').onchange=e=>{depart=e.target.value||null;dirPanel()};
+ bestHour();if(dest)calcRoutes()}
+function bestHour(){const el=$('#bestH');if(!el||!METEO||!dest)return;const now=new Date(),c=[];for(let h=0;h<14;h++){const d=new Date(now);d.setMinutes(0,0,0);d.setHours(now.getHours()+h);if(d.getHours()<7&&h>0)continue;const tv=tempAtDate(d);if(tv!=null)c.push({d,tv})}
+ if(c.length<2)return;const best=c.reduce((a,b)=>b.tv<a.tv?b:a);const cur=tempAtDate(departDate());if(best.tv<(cur??99)-1.5)el.innerHTML=`<button class="note" id="bh" style="border:0;width:100%;text-align:left;cursor:pointer">${t('best_hour')}: <b>${hhmm(best.d)}</b> (${Math.round(best.tv)} °C, ahora ${Math.round(cur)} °C). Toca para salir a esa hora.</button>`;const bh=$('#bh');if(bh)bh.onclick=()=>{depart=hhmm(best.d);dirPanel()}}
 async function calcRoutes(){if(!me){toast('Esperando tu ubicación…');return}const d=dest;routes=[];
- if(dist(me,d)>12000){const el=$('#rOut');if(el)el.innerHTML=`<div class="note">Estás a ${fmtD(dist(me,d))} del destino: demasiado lejos para ir andando. Si estás fuera de Zaragoza, usa la ubicación simulada (botón de capas).</div>`;return}
- try{const base=await osrm([me,d]);base.forEach((r,i)=>routes.push({...r,lab:i?'Alternativa por otras calles':'Ruta directa'}));
-  const direct=dist(me,d),cand=PARQUES.map(p=>{const det=dist(me,p)+dist(p,d)-direct;return{p,det}}).filter(o=>o.det<Math.max(250,direct*.35)&&dist(o.p,me)>80&&dist(o.p,d)>80).sort((a,b)=>a.det-b.det).slice(0,2);
-  for(const c of cand){try{const r=(await osrm([me,c.p,d]))[0];routes.push({...r,lab:'Por '+c.p.n})}catch(e){}}
- }catch(e){const el=$('#rOut');if(el)el.innerHTML='<p class="meta">No se pudo calcular la ruta (sin conexión con el servidor de rutas). Inténtalo en un momento.</p>';return}
- if(dest!==d)return;routes.forEach(r=>{r.sh=shadeOf(r.coords);r.fu=fountainsOn(r.coords)});
- const fastest=Math.min(...routes.map(r=>r.s)),hot=tempAt(departDate().getHours())>=30;const sc=r=>!hot?-r.s:r.s>fastest*1.4?-1e9:r.sh-(r.s-fastest)/12;let best=0;routes.forEach((r,i)=>{if(sc(r)>sc(routes[best]))best=i});
- if(best!==0)routes[best].fresh=true;selR=best;drawRoutes()}
-function drawRoutes(){route.clearLayers();const el=$('#rOut');if(!el)return;
+ if(dist(me,d)>12000){$('#rOut').innerHTML=`<div class="note">Estás a ${fmtD(dist(me,d))}: demasiado lejos para ir andando. Prueba «${t('transit')}» o usa la ubicación simulada.</div>`;return}
+ const base=await osrm([me,d]);base.forEach((r,i)=>routes.push({...r,lab:i?'Alternativa '+i:'Ruta directa'}));
+ const direct=dist(me,d);if(direct>300&&!base[0].approx){const mid={lat:(me.lat+d.lat)/2,lng:(me.lng+d.lng)/2},ang=Math.atan2(d.lat-me.lat,d.lng-me.lng)+Math.PI/2,off=Math.min(250,direct*.25)/111320;
+  for(const sgn of [1,-1]){const w={lat:mid.lat+Math.sin(ang)*off*sgn,lng:mid.lng+Math.cos(ang)*off*sgn/Math.cos(CENTER.lat*Math.PI/180)};const r=(await osrm([me,w,d]))[0];if(!r.approx&&!routes.some(x=>Math.abs(x.d-r.d)<40))routes.push({...r,lab:'Por otras calles'})}}
+ if(dest!==d)return;
+ const fast=Math.min(...routes.map(r=>r.s));routes=routes.filter(r=>r.s<=fast*1.5).slice(0,4);
+ drawRoutes(true);
+ await new Promise(r=>{const m=gl();if(!m)return r();let done=false;const f=()=>{if(!done){done=true;r()}};m.once('idle',f);setTimeout(f,3500)});
+ const dd=departDate();for(const r of routes){r.sh=await shadeOf(r.coords,dd);r.fu=[...FUENTES,...userFountains()].filter(f=>(f.k!=='fuente'||f.serv&&estado(f.id))&&r.coords.some((c,i)=>i%2===0&&dist(c,f)<50)).length}
+ if(dest!==d)return;
+ const tAt=tempAtDate(dd)??30,hot=tAt>=26&&!routes[0].sh.night;const sc=r=>!hot?-r.s:r.sh.pct-(r.s-fast)/15;let best=0;routes.forEach((r,i)=>{if(sc(r)>sc(routes[best]))best=i});
+ routes.forEach(r=>r.fresh=false);if(best!==0)routes[best].fresh=true;selR=best;drawRoutes(true)}
+function drawRoutes(fit){route.clearLayers();if(!routes.length)return;
  routes.forEach((r,i)=>{if(i!==selR)L.polyline(r.coords,{color:'#9aa0a6',weight:6,opacity:.8}).on('click',()=>{selR=i;drawRoutes()}).addTo(route)});
  const s=routes[selR];L.polyline(s.coords,{color:'#0b57d0',weight:9,opacity:.95}).addTo(route);L.polyline(s.coords,{color:s.fresh?'#1e8e3e':'#1a73e8',weight:6}).addTo(route);
  L.marker([dest.lat,dest.lng],{icon:pinIcon('#ea4335','M12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z')}).addTo(route);
-
- renderRouteList();requestAnimationFrame(()=>map.fitBounds(s.coords.map(c=>[c.lat,c.lng]),{paddingTopLeft:[40,160],paddingBottomRight:[40,sheet.getBoundingClientRect().height+$('#nav').getBoundingClientRect().height+30],maxZoom:17}))}
-function renderRouteList(){const el=$('#rOut');if(!el||!routes.length)return;const dep=departDate(),h=dep.getHours(),tAt=tempAt(h),ref=REFUGIOS.find(r=>r.n===dest.n);
- el.innerHTML=`<div class="note" style="margin-top:4px">${depart?'Salida a las '+depart:'Saliendo ahora ('+hhmm(dep)+')'} · ~${Math.round(tAt)} °C en la calle${tAt>=34?' · evita el sol directo':tAt<30?' · a esta hora no hace falta buscar sombra':''}</div>`+(routes.some(r=>r.approx)?'<div class="note" style="background:#fef7e0">Ruta aproximada: el servidor de rutas no responde (en la vista previa es normal).</div>':'')+routes.map((r,i)=>{const arr=new Date(dep.getTime()+r.s*1000),op=ref?isOpen(ref,arr):null;return `<div class="route ${i===selR?'sel':''}" data-i="${i}"><div class="rt"><span class="t" style="color:${r.fresh?'#188038':'var(--ink)'}">${fmtT(r.s)}</span><span class="arr">llega ${hhmm(arr)}</span></div><div class="mid"><span class="lab">${esc(r.lab)}</span><span class="meta">${fmtD(r.d)} · ${r.sh}% sombra${r.fu?' · '+r.fu+' fuente'+(r.fu>1?'s':''):''}</span>${op===null?'':`<span style="font-size:12.5px" class="${op?'open-now':'closed'}">${op?'Abierto al llegar':'Cerrado al llegar'}</span>`}</div>${r.fresh?'<span class="pill g">Más fresca</span>':i===0?'<span class="pill b">Más rápida</span>':'<span></span>'}<div class="shade"><i style="width:${r.sh}%"></i></div></div>`}).join('')+'<p class="meta">El % de sombra es una estimación según los parques y paseos arbolados del recorrido.</p>';
+ renderRouteList();if(fit)requestAnimationFrame(()=>map.fitBounds(s.coords.map(c=>[c.lat,c.lng]),{paddingTopLeft:[40,160],paddingBottomRight:[40,sheet.getBoundingClientRect().height+$('#nav').getBoundingClientRect().height+30],maxZoom:17}))}
+function renderRouteList(){const el=$('#rOut');if(!el||!routes.length)return;const dep=departDate(),tAt=tempAtDate(dep),sp=sunPos(dep,CENTER.lat,CENTER.lng);
+ const sunTxt=sp.alt<=0.03?'de noche':`sol a ${Math.round(sp.alt*180/Math.PI)}° de altura`;
+ el.innerHTML=`<div class="note" style="margin-top:4px">${depart?'Salida a las '+depart:'Saliendo ahora ('+hhmm(dep)+')'}${tAt!=null?` · ${Math.round(tAt)} °C`:''} · ${sunTxt}${tAt!=null&&tAt<26?' · a esta temperatura no hace falta buscar sombra':''}</div>`+
+ (routes.some(r=>r.approx)?'<div class="note" style="background:#fef7e0">Ruta aproximada: el servidor de rutas no responde.</div>':'')+
+ routes.map((r,i)=>{const arr=new Date(dep.getTime()+r.s*1000),sh=r.sh;const shTxt=!sh?'calculando sombra…':sh.night?'de noche':`${sh.pct}% ${t('shade')}`;
+  return `<div class="route ${i===selR?'sel':''}" data-i="${i}"><div class="rt"><span class="t" style="color:${r.fresh?'#188038':'var(--ink)'}">${fmtT(r.s)}</span><span class="arr">${t('arrive')} ${hhmm(arr)}</span></div><div class="mid"><span class="lab">${esc(r.lab)}</span><span class="meta">${fmtD(r.d)} · ${shTxt}${r.fu?' · '+r.fu+' '+(r.fu===1?t('fountains').replace(/s$/,''):t('fountains')):''}</span></div>${r.fresh?`<span class="pill g">${t('fresher')}</span>`:i===0?`<span class="pill b">${t('faster')}</span>`:'<span></span>'}<div class="shade"><i style="width:${sh&&!sh.night?sh.pct:0}%"></i></div></div>`}).join('')+
+ `<p class="meta">Sombra calculada con la posición del sol a esa hora, la altura de los edificios (OpenStreetMap) y los árboles del inventario municipal.${routes[0].sh&&!routes[0].sh.hasB?' En satélite o sin mapa vectorial solo cuentan los árboles.':''}</p>`;
  el.onclick=e=>{const c=e.target.closest('.route');if(c){selR=+c.dataset.i;drawRoutes()}}}
+$('#freshBtn').onclick=()=>{if(!me){toast('Esperando tu ubicación…');return}const pool=REFUGIOS.filter(r=>CAT[r.k].ref);if(!pool.length){toast('Cargando refugios…');return}const r=pool.map(x=>({x,d:dist(me,x)})).sort((a,b)=>a.d-b.d)[0].x;openTab('ir',{n:r.n,lat:r.lat,lng:r.lng})};
 
-/* ===== Lo más fresco ===== */
-$('#freshBtn').onclick=()=>{if(!me){toast('Esperando tu ubicación…');return}const open=REFUGIOS.filter(r=>isOpen(r));if(!open.length){const pk=[...PARQUES].sort((a,b)=>dist(me,a)-dist(me,b))[0];toast('Ahora no hay refugios abiertos: te llevo a la sombra más cercana');openTab('ir',{n:pk.n,lat:pk.lat,lng:pk.lng});return}const pool=open;const r=pool.map(x=>({x,d:dist(me,x)})).sort((a,b)=>a.d-b.d)[0].x;openTab('ir',{n:r.n,lat:r.lat,lng:r.lng})};
+/* ================= EXPLORAR Y BUSCAR ================= */
+const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+function rowsHtml(arr){return arr.map((p,i)=>`<li data-i="${i}">${ICON(p.k)}<div><b>${esc(p.n)}</b><span class="meta">${esc(p.sub||CAT[p.k].n)}</span></div><span class="r">${me?fmtD(dist(me,p)):''}</span></li>`).join('')}
+function openPlace(p){if(p.web)return dropPin(p);if(CAT[p.k]&&CAT[p.k].ref||p.k==='aseo')return refCard(p);if(/fuente|rellena/.test(p.k))return fuenteCard(p);dropPin(p)}
+function listInto(el,arr){el.innerHTML=rowsHtml(arr);el.onclick=e=>{const li=e.target.closest('li[data-i]');if(li)openPlace(arr[+li.dataset.i])}}
+function explore(){const near=REFUGIOS.filter(r=>CAT[r.k].ref).map(p=>({...p})).sort((a,b)=>me?dist(me,a)-dist(me,b):0).slice(0,10);
+ const fu=me?[...FUENTES].sort((a,b)=>dist(me,a)-dist(me,b))[0]:null;
+ openSheet(t('near'),`<div class="pills"><span class="pill g">${REFUGIOS.filter(r=>CAT[r.k].ref).length} refugios</span><span class="pill">${FUENTES.length} fuentes oficiales</span>${fu?`<span class="pill b">Fuente más cercana a ${fmtD(dist(me,fu))}</span>`:''}</div><ul class="list" id="exList"></ul><p class="meta">Datos del Ayuntamiento de Zaragoza. Toca cualquier sitio del mapa (estaciones, tiendas, museos…) para ver su ficha.</p>`);listInto($('#exList'),near)}
+let searchSeq=0;
+async function doSearch(q){if(!q.trim())return;route.clearLayers();setNav('explorar');const n=norm(q);const loc=[...REFUGIOS,...FUENTES.map(f=>({...f,n:'Fuente · '+f.n}))].filter(p=>norm(p.n).includes(n)).slice(0,12);
+ openSheet('Resultados',`<ul class="list" id="resLoc"></ul><ul class="list" id="resWeb"><li class="meta" style="cursor:default">Buscando en Zaragoza…</li></ul>`);listInto($('#resLoc'),loc);
+ const my=++searchSeq;try{const j=await getJSON('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=10&countrycodes=es&bounded=1&viewbox=-1.05,41.75,-0.75,41.55&accept-language=es&q='+encodeURIComponent(q),{accept:false});if(my!==searchSeq)return;
+  const web=j.map(x=>({n:x.name||x.display_name.split(',')[0],sub:x.display_name.split(',').slice(1,3).join(',').trim(),lat:+x.lat,lng:+x.lon,k:'lugar',web:true}));const el=$('#resWeb');if(!el)return;
+  if(!web.length&&!loc.length){el.innerHTML='<li class="meta" style="cursor:default">Sin resultados en Zaragoza</li>';return}listInto(el,web)}
+ catch(e){const el=$('#resWeb');if(el)el.innerHTML='<li class="meta" style="cursor:default">Sin conexión para buscar direcciones</li>'}}
+let dropMk=null;function dropPin(p){if(dropMk)map.removeLayer(dropMk);dropMk=L.marker([p.lat,p.lng],{icon:pinIcon('#ea4335','M12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z')}).addTo(map);
+ openSheet(p.n,`<div class="meta">${esc(p.sub||'')}</div><div class="pills">${distPill(p)}</div>${actions(p)}`,true);bindActions(p);focusOn(p.lat,p.lng,17)}
+$('#searchForm').onsubmit=e=>{e.preventDefault();$('#q').blur();doSearch($('#q').value)};
+let qT;$('#q').addEventListener('input',e=>{clearTimeout(qT);qT=setTimeout(()=>{const v=e.target.value;if(v.trim().length<2){if(!v.trim())explore();return}const n=norm(v);const loc=[...REFUGIOS,...FUENTES.map(f=>({...f,n:'Fuente · '+f.n}))].filter(p=>norm(p.n).includes(n)).slice(0,8);route.clearLayers();setNav('explorar');openSheet('Sugerencias',`<ul class="list" id="sug"></ul><p class="meta">Pulsa buscar para cualquier calle, tienda o sitio (p. ej. «estación Delicias»).</p>`);listInto($('#sug'),loc)},150)});
 
-/* ===== Capas / ajustes ===== */
-$('#layersBtn').onclick=()=>{setNav(tab);openSheet('Tipo de mapa',`<div class="seg" id="segB"><button data-v="mapa" class="${baseKey==='mapa'?'on':''}">Mapa</button><button data-v="sat" class="${baseKey==='sat'?'on':''}">Satélite</button></div>
- <label>Ubicación</label><div class="seg" id="segL"><button data-v="gps" class="${locMode==='gps'?'on':''}">Real (GPS)</button><button data-v="sim" class="${locMode==='sim'?'on':''}">Simulada</button></div>
- ${locMode==='sim'?'<button class="btn2" id="moveMe" style="width:100%;margin-top:6px">Mover mi ubicación simulada</button>':''}`,true);
+/* ================= AJUSTES (capas, ubicación, idioma, avisos) ================= */
+$('#layersBtn').onclick=()=>{const al=store.get('zf_alerts',false);openSheet(t('map_type'),`<div class="seg" id="segB"><button data-v="mapa" class="${baseKey==='mapa'?'on':''}">${t('map')}</button><button data-v="sat" class="${baseKey==='sat'?'on':''}">${t('sat')}</button></div>
+ <label>${t('location')}</label><div class="seg" id="segL"><button data-v="gps" class="${locMode==='gps'?'on':''}">${t('real')}</button><button data-v="sim" class="${locMode==='sim'?'on':''}">${t('sim')}</button></div>
+ ${locMode==='sim'?`<button class="btn2" id="moveMe" style="width:100%;margin-top:6px">${t('move_sim')}</button>`:''}
+ <label>${t('alerts')}</label><div class="seg" id="segA"><button data-v="1" class="${al?'on':''}">${t('on')}</button><button data-v="0" class="${al?'':'on'}">${t('off')}</button></div><p class="meta">Te avisa una vez al día si la previsión supera los 37 °C (umbrales orientativos, no son los avisos oficiales de AEMET).</p>
+ <label>${t('language')}</label><div class="seg" id="segI"><button data-v="es" class="${LANG==='es'?'on':''}">Español</button><button data-v="en" class="${LANG==='en'?'on':''}">English</button></div>`,true);
  $('#segB').onclick=e=>{const b=e.target.closest('button');if(!b)return;setBase(b.dataset.v);$('#layersBtn').click()};
  $('#segL').onclick=e=>{const b=e.target.closest('button');if(!b)return;locMode=b.dataset.v;store.set('zf_loc',locMode);startLoc();$('#layersBtn').click()};
+ $('#segI').onclick=e=>{const b=e.target.closest('button');if(!b)return;LANG=b.dataset.v;store.set('zf_lang',LANG);applyLang();renderTemps();$('#layersBtn').click()};
+ $('#segA').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v==='1'){try{const p=await Notification.requestPermission();if(p!=='granted'){toast('Permiso de notificaciones denegado');return}}catch(err){toast('Este navegador no permite notificaciones');return}store.set('zf_alerts',true);store.set('zf_alert_day','');checkAlerts()}else store.set('zf_alerts',false);$('#layersBtn').click()};
  const mv=$('#moveMe');if(mv)mv.onclick=()=>{moving=true;closeSheet();toast('Toca el mapa donde quieres estar')}};
 
-/* ===== Calor ===== */
-function spark(a){const mn=Math.min(...a),mx=Math.max(...a);const pts=a.map((v,i)=>`${(i/23*100).toFixed(1)},${(60-(v-mn)/(mx-mn||1)*52).toFixed(1)}`).join(' ');return `<svg class="spark" viewBox="0 0 100 64" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="#ea4335" stroke-width="2.5" vector-effect="non-scaling-stroke"/><line x1="${(new Date().getHours()/23*100).toFixed(1)}" x2="${(new Date().getHours()/23*100).toFixed(1)}" y1="0" y2="64" stroke="#1a73e8" stroke-width="1.5" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/></svg><div class="meta" style="display:flex;justify-content:space-between"><span>0 h</span><span>12 h</span><span>23 h</span></div><div class="meta">Línea azul: ahora (${hhmm(new Date())})</div>`}
-function calorPanel(sel){const s=[...SENSORES].sort((a,b)=>b.t-a.t),hot=s[0],cool=s[s.length-1],cur=SENSORES.find(x=>x.id===sel)||hot;
- let km=0;for(let i=1;i<BICI.length;i++)km+=dist({lat:BICI[i-1][0],lng:BICI[i-1][1]},{lat:BICI[i][0],lng:BICI[i][1]});
- openSheet('Calor ahora',`<p class="meta" style="margin-top:0">Simulación de un día de julio a las ${hhmm(new Date())} (hora actual)</p>
- <p style="font-size:30px;font-weight:500;margin:4px 0;color:${heat(hot.t)}">+${num((hot.t-cool.t).toFixed(1))} °C</p><p style="margin-top:0"><b>${esc(hot.b)}</b> está a ${num((hot.t-cool.t).toFixed(1))} °C más que <b>${esc(cool.b)}</b>.</p>
- ${s.map(x=>`<div class="bar"><span>${esc(x.b)}</span><div class="tr"><div class="fl" style="width:${Math.max(4,Math.min(100,(x.t-34)/7*100)).toFixed(0)}%;background:${heat(x.t)}"></div></div><span class="v">${num(x.t)} °C</span></div>`).join('')}
- <label for="selS">Evolución en 24 h</label><select class="f" id="selS">${SENSORES.map(x=>`<option value="${x.id}" ${x.id===cur.id?'selected':''}>${esc(x.b)}</option>`).join('')}</select><div id="sp">${spark(cur.h)}</div>
- <h3 style="font-weight:500;margin:16px 0 0">Impacto del proyecto</h3>
- <div class="stats"><div class="stat"><b>${REFUGIOS.length+FUENTES.length+PARQUES.length}</b><span>puntos mapeados</span></div><div class="stat"><b>${SENSORES.length}</b><span>sensores fijos</span></div><div class="stat"><b>${num((km/1000).toFixed(1))}</b><span>km en bici</span></div><div class="stat"><b>${reports.length}</b><span>reportes</span></div><div class="stat"><b>${FUENTES.filter(f=>!estado(f.id)).length}</b><span>fuentes sin agua</span></div><div class="stat"><b>${vols.length}</b><span>voluntarios</span></div></div>`);
- $('#selS').onchange=e=>{const x=SENSORES.find(y=>y.id===e.target.value);$('#sp').innerHTML=spark(x.h);map.setView([x.lat,x.lng],15)}}
+/* ================= CALOR ================= */
+function calorPanel(){if(!METEO){openSheet(t('heat_now'),'<p class="meta">Cargando la temperatura real…</p>');loadMeteo().then(()=>{if(tab==='calor')calorPanel()});return}
+ const t0=nowTemp(),ap=METEO.current.apparent_temperature,max=METEO.daily.temperature_2m_max[0],lv=level(max),isl=islandFactor(new Date());
+ const now=new Date(),hrs=[];for(let h=0;h<24;h++){const d=new Date(now);d.setHours(h,0,0,0);hrs.push(tempAtDate(d)??t0)}
+ const mn=Math.min(...hrs),mx=Math.max(...hrs),ptsS=hrs.map((v,i)=>`${(i/23*100).toFixed(1)},${(60-(v-mn)/(mx-mn||1)*52).toFixed(1)}`).join(' '),nx=(now.getHours()/23*100).toFixed(1);
+ const bs=BARRIOS.map(b=>({n:b[0],t:+(t0+b[3]*isl).toFixed(1)})).sort((a,b)=>b.t-a.t);
+ let km=0;const rep=reports.length,fr=FUENTES.filter(f=>!estado(f.id)).length;
+ openSheet(t('heat_now'),`<p style="font-size:34px;font-weight:500;margin:0;color:${heat(t0)}">${num(t0.toFixed(1))} °C</p><p class="meta" style="margin:0">Sensación ${num(ap.toFixed(1))} °C · máxima hoy ${num(max.toFixed(1))} °C · <b style="color:${lv[1]}">${lv[0]}</b> (orientativo)</p>
+ <div class="actions"><a class="act" href="https://www.aemet.es/es/eltiempo/prediccion/avisos?w=hoy&p=9952" target="_blank" rel="noopener">Avisos oficiales AEMET</a></div>
+ <label>Hoy, hora a hora</label><svg class="spark" viewBox="0 0 100 64" preserveAspectRatio="none"><polyline points="${ptsS}" fill="none" stroke="#ea4335" stroke-width="2.5" vector-effect="non-scaling-stroke"/><line x1="${nx}" x2="${nx}" y1="0" y2="64" stroke="#1a73e8" stroke-width="1.5" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/></svg><div class="meta" style="display:flex;justify-content:space-between"><span>0 h · ${Math.round(hrs[0])}°</span><span>12 h · ${Math.round(hrs[12])}°</span><span>23 h · ${Math.round(hrs[23])}°</span></div>
+ <label>Por barrios</label>${bs.map(x=>`<div class="bar"><span>${esc(x.n)}</span><div class="tr"><div class="fl" style="width:${Math.max(4,Math.min(100,(x.t-(t0-3))/6*100)).toFixed(0)}%;background:${heat(x.t)}"></div></div><span class="v">${num(x.t)} °C</span></div>`).join('')}
+ <p class="meta">Temperatura real de Open-Meteo. La diferencia entre barrios es una estimación del efecto isla de calor hasta que haya sensores propios.</p>
+ <h3 style="font-weight:500;margin:16px 0 0">Impacto del proyecto</h3><div class="stats"><div class="stat"><b>${REFUGIOS.filter(r=>CAT[r.k].ref).length}</b><span>refugios</span></div><div class="stat"><b>${FUENTES.length}</b><span>fuentes oficiales</span></div><div class="stat"><b>${userFountains().length}</b><span>añadidas por vecinos</span></div><div class="stat"><b>${rep}</b><span>reportes</span></div><div class="stat"><b>${fr}</b><span>fuentes sin agua</span></div><div class="stat"><b>${vols.length}</b><span>voluntarios</span></div></div>`)}
 
-/* ===== Datos: Supabase o este móvil ===== */
+/* ================= DATOS COMPARTIDOS: SUPABASE O ESTE MÓVIL ================= */
 const useSB=!!(SUPABASE_URL&&SUPABASE_KEY);
-let reports=store.get('zf_reportes',[]),vols=store.get('zf_vol',[]),pets=store.get('zf_pet',[]);
+let reports=store.get('zf_reportes',[]),votos=store.get('zf_votos',[]),vols=store.get('zf_vol',[]),pets=store.get('zf_pet',[]);
+reports.forEach(r=>{if(!r.id)r.id=uid()});
 async function sb(path,opt={}){const r=await fetch(SUPABASE_URL+'/rest/v1/'+path,{...opt,headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json',...(opt.headers||{})}});if(!r.ok)throw new Error(r.status);return r.status===201||r.status===204?null:r.json()}
-async function loadAll(){if(!useSB)return;try{reports=await sb('reportes?select=*&order=ts.desc&limit=500');vols=await sb('voluntarios?select=nombre,barrio,disp,ts&order=ts.desc&limit=500');drawReports()}catch(e){toast('No se pudieron cargar los datos compartidos')}}
-async function save(table,arr,key,o){o.ts=Date.now();if(useSB){try{await sb(table,{method:'POST',body:JSON.stringify(o),headers:{Prefer:'return=minimal'}});arr.unshift(o);return true}catch(e){toast('No se pudo enviar, inténtalo de nuevo');return false}}arr.unshift(o);store.set(key,arr);return true}
-function estado(id){const r=reports.filter(x=>x.fuente_id===id&&(x.tipo==='fuente_rota'||x.tipo==='fuente_ok')).sort((a,b)=>b.ts-a.ts)[0];return !r||r.tipo==='fuente_ok'}
-function drawReports(){G.reportes.clearLayers();reports.filter(r=>CAT[r.tipo]&&typeof r.lat==='number').forEach(r=>L.marker([r.lat,r.lng],{icon:pinIcon(CAT[r.tipo].c,CAT[r.tipo].i)}).on('click',()=>{openSheet(CAT[r.tipo].n,`<div class="meta">${new Date(r.ts).toLocaleString('es-ES',{dateStyle:'medium',timeStyle:'short'})}</div><p>${esc(r.texto)}</p><div id="ph"></div><div class="actions"><button class="act pri" id="rGo">Cómo llegar</button></div>`,true);if(typeof r.foto==='string'&&r.foto.startsWith('data:image/')){const i=new Image();i.src=r.foto;i.className='photo';$('#ph').appendChild(i)}$('#rGo').onclick=()=>openTab('ir',{n:CAT[r.tipo].n,lat:r.lat,lng:r.lng})}).addTo(G.reportes));
- FUENTES.forEach(f=>fMk[f.id].setIcon(pinIcon(estado(f.id)?CAT.fuente.c:'#ea4335',CAT.fuente.i)))}
-async function addReport(o){const ok=await save('reportes',reports,'zf_reportes',o);if(ok){drawReports();toast('Reporte enviado. ¡Gracias!')}return ok}
-drawReports();loadAll();alertTxt();
-try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-setInterval(()=>{const h=new Date().getHours();SENSORES.forEach(x=>{x.t=x.h[h];sMk[x.id].setIcon(sIcon(x))});alertTxt();if(tab==='ir'&&!depart)renderRouteList()},60000);
+async function loadShared(){if(!useSB)return;try{[reports,votos,vols]=await Promise.all([sb('reportes?select=*&order=ts.desc&limit=1000'),sb('votos?select=*&order=ts.desc&limit=3000'),sb('voluntarios?select=nombre,barrio,disp,ts&order=ts.desc&limit=1000')]);drawReports();drawFuentes()}catch(e){toast('No se pudieron cargar los datos compartidos')}}
+async function save(table,arr,key,o){o.ts=Date.now();if(useSB){try{await sb(table,{method:'POST',body:JSON.stringify(o),headers:{Prefer:'return=minimal'}});arr.unshift(o);return true}catch(e){toast(e.message==='413'?'La foto es demasiado grande':'No se pudo enviar, inténtalo de nuevo');return false}}arr.unshift(o);store.set(key,arr);return true}
+function estado(id){const r=reports.filter(x=>x.fuente_id===id&&(x.tipo==='fuente_rota'||x.tipo==='fuente_ok')).sort((a,b)=>b.ts-a.ts)[0];return !r||r.tipo==='fuente_ok'||Date.now()-r.ts>30*864e5}
+function voteCount(id){const v=votos.filter(x=>x.report_id===id);return{sigue:v.filter(x=>x.voto==='sigue').length,arreglado:v.filter(x=>x.voto==='arreglado').length,last:Math.max(0,...v.filter(x=>x.voto==='sigue').map(x=>x.ts))}}
+const EXP=14*864e5;
+function activeReports(){return reports.filter(r=>{if(r.tipo==='fuente_ok'||r.tipo==='fuente_rota')return true;const v=voteCount(r.id);if(v.arreglado>v.sigue&&v.arreglado>=1)return false;if(r.tipo==='fuente_nueva'||r.tipo==='rellena')return true;return Date.now()-Math.max(r.ts,v.last)<EXP})}
+function votesHtml(r){if(!r)return'';const v=voteCount(r.id),age=Math.round((Date.now()-Math.max(r.ts,v.last))/864e5);return `<div class="info-row"><svg viewBox="0 0 24 24"><path d="${P.info}"/></svg><div>Confirmado hace ${age} día${age===1?'':'s'}${['fuente_nueva','rellena'].includes(r.tipo)?'':` · caduca a los 14 días sin confirmar`}<div class="actions" style="padding:8px 0 0"><button class="act" data-v="sigue">Sigue igual (${v.sigue})</button><button class="act" data-v="arreglado">${['fuente_nueva','rellena'].includes(r.tipo)?'Ya no existe':'Ya está arreglado'} (${v.arreglado})</button></div></div></div>`}
+function bindVotes(r,again){if(!r)return;$('#sBody').querySelectorAll('[data-v]').forEach(b=>b.onclick=async()=>{const mine=store.get('zf_myvotes',{});if(mine[r.id]){toast('Ya has votado este aviso');return}if(await save('votos',votos,'zf_votos',{report_id:r.id,voto:b.dataset.v})){mine[r.id]=1;store.set('zf_myvotes',mine);toast('¡Gracias!');drawReports();drawFuentes();again()}})}
+function drawReports(){G.reportes.clearLayers();activeReports().filter(r=>['sin_sombra','fresco','otro'].includes(r.tipo)&&typeof r.lat==='number').forEach(r=>L.marker([r.lat,r.lng],{icon:pinIcon(CAT[r.tipo].c,CAT[r.tipo].i)}).on('click',()=>repCard(r)).addTo(G.reportes));drawFuentes()}
+function repCard(r){openSheet(CAT[r.tipo].n,`<div class="meta">${new Date(r.ts).toLocaleString('es-ES',{dateStyle:'medium',timeStyle:'short'})}</div><p>${esc(r.texto)}</p><div id="ph"></div>${votesHtml(r)}${actions(r,r.tipo==='sin_sombra'?'<button class="act" id="rAyto">Pedir sombra al Ayuntamiento</button>':'')}`,true);
+ if(typeof r.foto==='string'&&r.foto.startsWith('data:image/')){const i=new Image();i.src=r.foto;i.className='photo';$('#ph').appendChild(i)}bindVotes(r,()=>repCard(r));bindActions({n:CAT[r.tipo].n,lat:r.lat,lng:r.lng});const a=$('#rAyto');if(a)a.onclick=()=>askAyto(`Solicito sombra (árboles o toldos) en esta zona sin sombra: ${r.texto||''} Coordenadas ${r.lat.toFixed(6)}, ${r.lng.toFixed(6)}.`)}
+async function addReport(o){o.id=uid();const ok=await save('reportes',reports,'zf_reportes',o);if(ok){drawReports();toast('Enviado. ¡Gracias!')}return ok}
+function askAyto(text){openSheet('Avisar al Ayuntamiento',`<p>Copia este texto y pégalo en el formulario de quejas y sugerencias del Ayuntamiento (no hace falta registrarse). También puedes llamar al <b>010</b>.</p><textarea class="f" id="aytoTxt" readonly>${esc(text)}</textarea><div class="actions"><button class="act pri" id="aytoCopy">Copiar texto</button><a class="act" href="${QUEJAS}" target="_blank" rel="noopener">Abrir formulario</a></div>`,true);$('#aytoCopy').onclick=async()=>{try{await navigator.clipboard.writeText(text);toast('Texto copiado')}catch(e){$('#aytoTxt').select();toast('Selecciona y copia el texto')}}}
+drawReports();loadShared();
 
-/* ===== Reportar ===== */
-let repLL=null,repFoto='',pickRep=false;
-const TIPOS={sin_sombra:'Zona sin sombra / punto caliente',fresco:'Sitio fresco nuevo',fuente_rota:'Fuente que no funciona',otro:'Otro'};
-function reportPanel(){const last=reports.slice(0,10);
- openSheet('Reportar',`<label for="rt">¿Qué quieres avisar?</label><select class="f" id="rt">${Object.entries(TIPOS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
- <div id="fsel" hidden><label for="rf">¿Qué fuente?</label><select class="f" id="rf">${FUENTES.map(f=>`<option value="${f.id}">${esc(f.n)}</option>`).join('')}</select></div>
- <div id="lsel"><label>Ubicación</label><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn2" id="pick">${repLL?'Cambiar punto':'Marcar en el mapa'}</button><span class="meta">${repLL?'Punto marcado ✓':'Si no marcas nada, se usa tu ubicación'}</span></div></div>
+/* ================= REPORTAR / AÑADIR ================= */
+let repFoto='';
+const TIPOS={fuente_nueva:'Añadir una fuente que no sale en el mapa',rellena:'Añadir comercio «Rellena tu botella»',sin_sombra:'Zona sin sombra / punto caliente',fresco:'Sitio fresco nuevo',fuente_rota:'Fuente que no funciona',otro:'Otro'};
+function reportPanel(preset){const sel=typeof preset==='string'?preset:store.get('zf_lasttipo','fuente_nueva');
+ openSheet(t('nav_reportar'),`<label for="rt">¿Qué quieres hacer?</label><select class="f" id="rt">${Object.entries(TIPOS).map(([k,v])=>`<option value="${k}" ${k===sel?'selected':''}>${v}</option>`).join('')}</select>
+ <div id="nsel"><label for="rn">Nombre (opcional)</label><input class="f" id="rn" maxlength="60" placeholder="Ej.: Fuente del parque / Bar Pepe"></div>
+ <div id="fsel" hidden><label for="rf">¿Qué fuente? (la más cercana a ti primero)</label><select class="f" id="rf">${(me?[...FUENTES].sort((a,b)=>dist(me,a)-dist(me,b)):FUENTES).slice(0,60).map(f=>`<option value="${esc(f.id)}">${esc(f.n)}${me?' · '+fmtD(dist(me,f)):''}</option>`).join('')}</select></div>
+ <div id="lsel"><label>Ubicación</label><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn2" id="pick">${pickPt?'Cambiar punto':'Marcar en el mapa'}</button><span class="meta">${pickPt?'Punto marcado ✓':'Si no marcas nada, se usa tu ubicación'}</span></div></div>
  <label for="rx">Descripción</label><textarea class="f" id="rx" maxlength="280" placeholder="Ej.: la parada no tiene ni un árbol, a las 16 h quema"></textarea>
- <label for="rp">Foto (opcional)</label><input type="file" id="rp" accept="image/*" capture="environment">${repFoto?`<img class="photo" src="${repFoto}" alt="">`:''}
- <button class="btn" id="send">Enviar reporte</button>
- <p class="meta">${useSB?'Los reportes se comparten con todo el mundo.':'Modo prueba: los reportes se guardan solo en este móvil.'}</p>
- <h3 style="font-weight:500;margin:14px 0 0">Últimos reportes</h3><ul class="list" id="lastR"></ul>`);
- const lr=last.filter(r=>CAT[r.tipo]||r.fuente_id).map(r=>({...r,n:(TIPOS[r.tipo]||(r.tipo==='fuente_ok'?'Fuente arreglada':'Reporte'))+(r.fuente_id?' · '+(FUENTES.find(f=>f.id===r.fuente_id)||{}).n:''),sub:r.texto||new Date(r.ts).toLocaleDateString('es-ES'),k:CAT[r.tipo]?r.tipo:'fuente'}));
- $('#lastR').innerHTML=lr.length?rowsHtml(lr):'<li class="meta" style="cursor:default">Todavía no hay reportes</li>';
- const sync=()=>{const f=$('#rt').value==='fuente_rota';$('#fsel').hidden=!f;$('#lsel').hidden=f};$('#rt').onchange=sync;sync();
- $('#pick').onclick=()=>{pickRep=true;closeSheet();toast('Toca el punto en el mapa')};
- $('#rp').onchange=e=>{const file=e.target.files[0];if(!file)return;const img=new Image();img.onload=()=>{const k=Math.min(1,640/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);repFoto=c.toDataURL('image/jpeg',.6);URL.revokeObjectURL(img.src);const t=$('#rx').value,ty=$('#rt').value;reportPanel();$('#rx').value=t;$('#rt').value=ty;$('#rt').onchange()};img.src=URL.createObjectURL(file)};
- $('#send').onclick=async()=>{const tipo=$('#rt').value,texto=$('#rx').value.trim();let o;
-  if(tipo==='fuente_rota'){const f=FUENTES.find(x=>x.id===$('#rf').value);o={tipo,fuente_id:f.id,lat:f.lat,lng:f.lng,texto}}
-  else{const ll=repLL||me;if(!ll){toast('Marca el punto en el mapa');return}o={tipo,lat:ll.lat,lng:ll.lng,texto}}
-  if(repFoto)o.foto=repFoto;$('#send').disabled=true;if(await addReport(o)){repLL=null;repFoto='';reportPanel()}else $('#send').disabled=false}}
+ <label for="rp">Foto (opcional)</label><input type="file" id="rp" accept="image/*">${repFoto?`<img class="photo" src="${repFoto}" alt="">`:''}
+ <button class="btn" id="send">${t('send')}</button><p class="meta">${useSB?'Lo verá todo el mundo.':'Modo prueba: se guarda solo en este móvil hasta conectar la base de datos.'}</p>
+ <h3 style="font-weight:500;margin:14px 0 0">Últimos avisos</h3><ul class="list" id="lastR"></ul>`);
+ const lr=activeReports().slice(0,12).map(r=>({...r,n:(TIPOS[r.tipo]||(r.tipo==='fuente_ok'?'Fuente arreglada':'Aviso')).replace(/^Añadir (una )?/,'').replace(/ que no sale en el mapa/,' nueva')+(r.fuente_id?' · '+((FUENTES.find(f=>f.id===r.fuente_id)||{}).n||''):''),sub:r.nombre||r.texto||new Date(r.ts).toLocaleDateString('es-ES'),k:CAT[r.tipo]?r.tipo:r.tipo==='rellena'?'rellena':'fuente'}));
+ const lrEl=$('#lastR');lrEl.innerHTML=lr.length?rowsHtml(lr):'<li class="meta" style="cursor:default">Todavía no hay avisos</li>';lrEl.onclick=e=>{const li=e.target.closest('li[data-i]');if(!li)return;const r=lr[+li.dataset.i];if(['sin_sombra','fresco','otro'].includes(r.tipo))repCard(reports.find(x=>x.id===r.id)||r);else if(r.tipo==='fuente_nueva'||r.tipo==='rellena'){const f=userFountains().find(x=>x.id===r.id);if(f)fuenteCard(f)}else{const f=FUENTES.find(x=>x.id===r.fuente_id);if(f)fuenteCard(f)}};
+ const sync=()=>{const v=$('#rt').value,f=v==='fuente_rota';$('#fsel').hidden=!f;$('#lsel').hidden=f;$('#nsel').hidden=!['fuente_nueva','rellena'].includes(v);store.set('zf_lasttipo',v)};$('#rt').onchange=sync;sync();
+ $('#pick').onclick=()=>{const keep={t:$('#rt').value,x:$('#rx').value,n:$('#rn').value};picking=ll=>{pickPt={lat:ll.lat,lng:ll.lng};openTab('reportar',keep.t);$('#rx').value=keep.x;$('#rn').value=keep.n};sheet.classList.remove('open');setTimeout(fabPos,260);toast('Toca el punto en el mapa')};
+ $('#rp').onchange=e=>{const file=e.target.files[0];if(!file)return;const img=new Image();img.onload=()=>{const k=Math.min(1,640/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);repFoto=c.toDataURL('image/jpeg',.6);URL.revokeObjectURL(img.src);const keep={t:$('#rt').value,x:$('#rx').value,n:$('#rn').value};reportPanel(keep.t);$('#rx').value=keep.x;$('#rn').value=keep.n};img.src=URL.createObjectURL(file)};
+ $('#send').onclick=async()=>{const tipo=$('#rt').value,texto=$('#rx').value.trim(),nombre=$('#rn').value.trim();let o;
+  if(tipo==='fuente_rota'){const f=FUENTES.find(x=>x.id===$('#rf').value);if(!f)return;o={tipo,fuente_id:f.id,lat:f.lat,lng:f.lng,texto}}
+  else{const ll=pickPt||me;if(!ll){toast('Marca el punto en el mapa');return}o={tipo,lat:ll.lat,lng:ll.lng,texto};if(nombre)o.nombre=nombre}
+  if(repFoto)o.foto=repFoto;$('#send').disabled=true;if(await addReport(o)){pickPt=null;repFoto='';if(tipo==='fuente_rota'){const f=FUENTES.find(x=>x.id===o.fuente_id);askAyto(`Fuente de agua potable sin funcionar: ${f.n} (${f.vial}). ${texto}`)}else reportPanel(tipo)}else $('#send').disabled=false}}
 
-/* ===== Vecino Fresco ===== */
+/* ================= VECINO FRESCO ================= */
+const BN=BARRIOS.filter(b=>!/^Parque/.test(b[0])).map(b=>b[0]).concat(['Casablanca','Miralbueno','Santa Isabel','Otro']);
 function vecinosPanel(){openSheet('Vecino Fresco',`<p class="meta" style="margin-top:0">Jóvenes voluntarios que llaman o visitan a personas mayores durante las olas de calor.</p>
  <div class="stats"><div class="stat"><b>${vols.length}</b><span>voluntarios</span></div><div class="stat"><b>${pets.length}</b><span>mayores apuntados</span></div><div class="stat"><b>${new Set(vols.map(v=>v.barrio)).size}</b><span>barrios</span></div></div>
- <h3 style="font-weight:500;margin:8px 0 0">Hazte voluntario</h3>
- <label for="vn">Nombre</label><input class="f" id="vn" maxlength="40" autocomplete="given-name">
- <label for="vb">Barrio</label><select class="f" id="vb">${BARRIOS.map(b=>`<option>${esc(b)}</option>`).join('')}</select>
- <label for="vd">Disponibilidad</label><select class="f" id="vd"><option>Mañanas</option><option>Tardes</option><option>Fines de semana</option><option>Cuando haya alerta</option></select>
- <button class="btn" id="sv">Apuntarme</button>
- <ul class="list" id="vl"></ul>
- <div class="note">¿Conoces a alguien mayor que pase el calor solo? Abre el <b>Modo fácil</b> (botón «Fácil» arriba) y apúntale.</div>`);
+ <h3 style="font-weight:500;margin:8px 0 0">${t('volunteer')}</h3><label for="vn">Nombre</label><input class="f" id="vn" maxlength="40" autocomplete="given-name"><label for="vb">Barrio</label><select class="f" id="vb">${BN.map(b=>`<option>${esc(b)}</option>`).join('')}</select><label for="vd">Disponibilidad</label><select class="f" id="vd"><option>Mañanas</option><option>Tardes</option><option>Fines de semana</option><option>Cuando haya aviso</option></select>
+ <button class="btn" id="sv">${t('signup')}</button><ul class="list" id="vl"></ul>
+ <div class="note">¿Conoces a alguien mayor que pase el calor solo? Abre el <b>Modo fácil</b> (botón «Fácil» arriba) y apúntale.</div>
+ <button class="btn2" id="openPanel" style="width:100%;margin-top:6px">Panel de la entidad</button>`);
  $('#vl').innerHTML=vols.slice(0,12).map(v=>`<li style="cursor:default"><span class="ic" style="background:#0f9d8a;color:#fff;font-weight:700">${esc((v.nombre||'?')[0].toUpperCase())}</span><div><b>${esc(v.nombre)}</b><span class="meta">${esc(v.barrio)} · ${esc(v.disp)}</span></div></li>`).join('');
- $('#sv').onclick=async()=>{const nombre=$('#vn').value.trim();if(!nombre){toast('Escribe tu nombre');return}$('#sv').disabled=true;if(await save('voluntarios',vols,'zf_vol',{nombre,barrio:$('#vb').value,disp:$('#vd').value})){toast('¡Gracias por apuntarte!');vecinosPanel()}else $('#sv').disabled=false}}
+ $('#sv').onclick=async()=>{const nombre=$('#vn').value.trim();if(!nombre){toast('Escribe tu nombre');return}$('#sv').disabled=true;if(await save('voluntarios',vols,'zf_vol',{nombre,barrio:$('#vb').value,disp:$('#vd').value})){toast('¡Gracias por apuntarte!');vecinosPanel()}else $('#sv').disabled=false};
+ $('#openPanel').onclick=panelLogin}
 
-/* ===== Modo fácil ===== */
+/* ================= PANEL DE LA ENTIDAD ================= */
+function panelLogin(){if(sessionStorage.getItem('zf_panel')==='1')return panel();openSheet('Panel de la entidad',`<label for="pin">PIN</label><input class="f" id="pin" type="password" inputmode="numeric" autocomplete="off"><button class="btn" id="pinOk">Entrar</button><p class="meta">Solo para la entidad que gestiona el proyecto.</p>`,true);$('#pinOk').onclick=()=>{if($('#pin').value===PANEL_PIN){try{sessionStorage.setItem('zf_panel','1')}catch(e){}panel()}else toast('PIN incorrecto')}}
+function csv(rows){return rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n')}
+function download(name,text,type){const b=new Blob(['﻿'+text],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function panel(){const act=activeReports(),byT=k=>reports.filter(r=>r.tipo===k).length;
+ openSheet('Panel de la entidad',`<div class="stats"><div class="stat"><b>${reports.length}</b><span>avisos totales</span></div><div class="stat"><b>${act.length}</b><span>activos</span></div><div class="stat"><b>${votos.length}</b><span>confirmaciones</span></div><div class="stat"><b>${byT('fuente_nueva')+byT('rellena')}</b><span>fuentes y comercios añadidos</span></div><div class="stat"><b>${byT('fuente_rota')}</b><span>averías avisadas</span></div><div class="stat"><b>${vols.length}</b><span>voluntarios</span></div><div class="stat"><b>${pets.length}</b><span>mayores apuntados</span></div><div class="stat"><b>${REFUGIOS.filter(r=>CAT[r.k].ref).length}</b><span>refugios en el mapa</span></div><div class="stat"><b>${FUENTES.length}</b><span>fuentes oficiales</span></div></div>
+ <div class="actions"><button class="act pri" id="dlRep">Descargar avisos (CSV)</button><button class="act" id="dlVol">Voluntarios (CSV)</button><button class="act" id="dlInf">Informe de impacto</button></div>
+ <h3 style="font-weight:500;margin:10px 0 0">Avisos recientes</h3><ul class="list">${reports.slice(0,30).map(r=>`<li style="cursor:default">${ICON(CAT[r.tipo]?r.tipo:'fuente')}<div><b>${esc(TIPOS[r.tipo]||r.tipo)}</b><span class="meta">${esc(r.nombre||r.texto||'')} · ${new Date(r.ts).toLocaleDateString('es-ES')}</span></div></li>`).join('')||'<li class="meta">Sin avisos</li>'}</ul>
+ <p class="meta">${useSB?'Para borrar avisos falsos, hazlo desde Supabase (tabla reportes).':'Sin base de datos conectada: aquí solo ves lo de este móvil.'}</p>`);
+ $('#dlRep').onclick=()=>download('avisos-zaragoza-fresca.csv',csv([['fecha','tipo','nombre','texto','lat','lng','fuente'],...reports.map(r=>[new Date(r.ts).toISOString(),r.tipo,r.nombre,r.texto,r.lat,r.lng,r.fuente_id])]),'text/csv');
+ $('#dlVol').onclick=()=>download('voluntarios-zaragoza-fresca.csv',csv([['fecha','nombre','barrio','disponibilidad'],...vols.map(v=>[new Date(v.ts).toISOString(),v.nombre,v.barrio,v.disp])]),'text/csv');
+ $('#dlInf').onclick=()=>{const d=new Date().toLocaleDateString('es-ES');download('informe-impacto-zaragoza-fresca.html',`<!DOCTYPE html><meta charset="utf-8"><title>Informe de impacto · Zaragoza Fresca</title><style>body{font:15px/1.5 Arial,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;color:#202124}h1{font-size:26px}table{border-collapse:collapse;width:100%}td{border-bottom:1px solid #ddd;padding:8px}td:last-child{text-align:right;font-weight:bold}</style><h1>Zaragoza Fresca · Informe de impacto</h1><p>Fecha: ${d}. Convocatoria «Plantamos Cara al Calor».</p><table>${[['Refugios climáticos mapeados',REFUGIOS.filter(r=>CAT[r.k].ref).length],['Fuentes oficiales mapeadas',FUENTES.length],['Fuentes y comercios añadidos por vecinos',byT('fuente_nueva')+byT('rellena')],['Avisos de zonas sin sombra',byT('sin_sombra')],['Averías de fuentes avisadas',byT('fuente_rota')],['Confirmaciones de vecinos',votos.length],['Voluntarios Vecino Fresco',vols.length],['Personas mayores apuntadas',pets.length]].map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table><p>Para imprimir o guardar en PDF: menú del navegador › Imprimir.</p>`,'text/html')}}
+
+/* ================= MODO FÁCIL (con voz) ================= */
 const eOut=$('#eOut');
+function speak(text){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=LANG==='en'?'en-GB':'es-ES';u.rate=.92;speechSynthesis.speak(u)}catch(e){toast('Este móvil no puede leer en voz alta')}}
+const speakBtn=txt=>`<button class="btn2" data-say="${esc(txt)}" style="font-size:19px;min-height:52px;margin-top:8px;width:100%">🔊 ${LANG==='en'?'Read aloud':'Escuchar'}</button>`;
+eOut.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(b.dataset.say)});
 $('#easyBtn').onclick=()=>{$('#easy').classList.add('open');eOut.classList.remove('open')};
-$('#easyClose').onclick=()=>$('#easy').classList.remove('open');
-$('#eDonde').onclick=()=>{const ref=me||SIM_DEFAULT;const r=REFUGIOS.map(x=>({x,d:dist(ref,x)})).sort((a,b)=>(isOpen(b.x)-isOpen(a.x))||a.d-b.d).slice(0,2);
- eOut.innerHTML=r.map(o=>`<p><b>${esc(o.x.n)}</b><br>${fmtD(o.d)} · ${fmtT(o.d/1)} andando despacio<br>${isOpen(o.x)?'Abierto ahora':'Ahora cerrado'} · ${esc(hoursTxt(o.x))}${o.x.a?'<br>Tiene rampa, baño y asiento':''}</p>`).join('')+`<button class="btn" id="eGo" style="font-size:20px;min-height:58px">Llévame</button>`;eOut.classList.add('open');
+$('#easyClose').onclick=()=>{try{speechSynthesis.cancel()}catch(e){}$('#easy').classList.remove('open')};
+$('#eDonde').onclick=()=>{const ref=me||SIM_DEFAULT;const r=REFUGIOS.filter(x=>CAT[x.k].ref).map(x=>({x,d:dist(ref,x)})).sort((a,b)=>a.d-b.d).slice(0,2);if(!r.length){eOut.innerHTML='<p>Cargando…</p>';eOut.classList.add('open');return}
+ const say=r.map(o=>`${o.x.n}, a ${fmtD(o.d).replace(' m',' metros').replace(' km',' kilómetros')}, unos ${Math.max(1,Math.round(o.d/60))} minutos andando despacio.`).join(' ');
+ eOut.innerHTML=r.map(o=>`<p><b>${esc(o.x.n)}</b><br>${esc(CAT[o.x.k].n)} · ${fmtD(o.d)} · ${fmtT(o.d)} andando despacio${o.x.dir?'<br>'+esc(o.x.dir):''}</p>`).join('')+`<button class="btn" id="eGo" style="font-size:20px;min-height:58px">Llévame</button>${speakBtn(say)}`;eOut.classList.add('open');
  $('#eGo').onclick=()=>{$('#easy').classList.remove('open');openTab('ir',{n:r[0].x.n,lat:r[0].x.lat,lng:r[0].x.lng})}};
-$('#eConsejos').onclick=()=>{eOut.innerHTML='<ul style="padding-left:1.2em;margin:0">'+CONSEJOS.map(c=>`<li style="margin-bottom:8px">${esc(c)}</li>`).join('')+'</ul>';eOut.classList.add('open')};
-$('#eLlamar').onclick=()=>{eOut.innerHTML=`<label for="pn" style="font-size:19px">Tu nombre</label><input class="f" id="pn" maxlength="40" style="font-size:20px">
- <label for="pb" style="font-size:19px">Tu barrio</label><select class="f" id="pb" style="font-size:20px">${BARRIOS.map(b=>`<option>${esc(b)}</option>`).join('')}</select>
- <button class="btn" id="pSend" style="font-size:20px;min-height:58px">Pedir que me llamen</button><p class="meta">En la versión final el teléfono se guardará de forma privada y solo lo verá la asociación.</p>`;eOut.classList.add('open');
- $('#pSend').onclick=async()=>{const nombre=$('#pn').value.trim();if(!nombre)return;$('#pSend').disabled=true;if(await save('peticiones',pets,'zf_pet',{nombre,barrio:$('#pb').value}))eOut.innerHTML='<p style="font-size:24px;font-weight:700">¡Hecho!</p><p>Un voluntario de tu barrio se pondrá en contacto contigo. Mientras tanto, bebe agua y busca la sombra.</p>'}};
+$('#eConsejos').onclick=()=>{const c=CONSEJOS[LANG]||CONSEJOS.es;eOut.innerHTML='<ul style="padding-left:1.2em;margin:0">'+c.map(x=>`<li style="margin-bottom:8px">${esc(x)}</li>`).join('')+'</ul>'+speakBtn(c.join(' '));eOut.classList.add('open')};
+$('#eLlamar').onclick=()=>{eOut.innerHTML=`<label for="pn" style="font-size:19px">Tu nombre</label><input class="f" id="pn" maxlength="40" style="font-size:20px"><label for="pb" style="font-size:19px">Tu barrio</label><select class="f" id="pb" style="font-size:20px">${BN.map(b=>`<option>${esc(b)}</option>`).join('')}</select><button class="btn" id="pSend" style="font-size:20px;min-height:58px">Pedir que me llamen</button><p class="meta">En la versión final el teléfono se guardará de forma privada y solo lo verá la entidad.</p>`;eOut.classList.add('open');
+ $('#pSend').onclick=async()=>{const nombre=$('#pn').value.trim();if(!nombre)return;$('#pSend').disabled=true;if(await save('peticiones',pets,'zf_pet',{nombre,barrio:$('#pb').value})){const m='¡Hecho! Un voluntario de tu barrio se pondrá en contacto contigo. Mientras tanto, bebe agua y busca la sombra.';eOut.innerHTML=`<p style="font-size:22px">${m}</p>${speakBtn(m)}`;speak(m)}}};
+
+/* ================= ARRANQUE ================= */
+applyLang();loadRefugios();loadFuentes();loadMeteo();
+if(chipOn.transporte)loadTransport();if(chipOn.bici)loadBizi();if(chipOn.arboles)setTimeout(loadTreesView,800);
+setInterval(()=>{loadMeteo();if(tab==='ir'&&!depart)renderRouteList()},10*6e4);
+try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
+
 </script>
 </body>
 </html>
