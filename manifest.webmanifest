@@ -32,5 +32,51 @@
    "sizes": "any",
    "type": "image/svg+xml"
   }
+ ],
+ "shortcuts": [
+  {
+   "name": "Lo más fresco cerca",
+   "short_name": "Lo más fresco",
+   "url": "./?app=zgz-fresca-2&a=fresco",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Fuente más cercana",
+   "short_name": "Fuente",
+   "url": "./?app=zgz-fresca-2&a=fuente",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Líneas de bus y tranvía",
+   "short_name": "Bus y tranvía",
+   "url": "./?app=zgz-fresca-2&a=lineas",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Modo fácil",
+   "short_name": "Modo fácil",
+   "url": "./?app=zgz-fresca-2&a=facil",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
  ]
 }
