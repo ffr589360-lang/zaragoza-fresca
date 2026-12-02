@@ -219,6 +219,13 @@ body.navmode .top,body.navmode .wx,body.navmode .fabs,body.navmode .nav,body.nav
 .grid2:not(.g4) .tile{flex-direction:row;justify-content:flex-start;padding:14px;font-size:14px;text-align:left}
 body.ola .wx{background:#d93025;color:#fff}body.ola .wx .lv{color:#fde7e9}
 @media(max-width:360px){.grid2.g4{grid-template-columns:repeat(2,1fr)}}
+.lgh{font-size:13px;font-weight:500;color:var(--soft);margin:14px 0 4px;text-transform:none}
+.lrow{display:flex;gap:12px;align-items:center;padding:9px 4px;border-radius:12px;cursor:pointer}
+.lrow:active{background:var(--blue2)}
+.lrow .lb{min-width:44px;height:30px}
+.lrow b{font-weight:500;display:block}
+.lrow .r{margin-left:auto;color:var(--soft);font-size:13px;white-space:nowrap}
+.lrow .ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none}.lrow .ic svg{width:18px;height:18px;fill:#fff}
 </style>
 </head>
 <body>
@@ -387,7 +394,7 @@ $('#locBtn').onclick=()=>{if(me)map.setView([me.lat,me.lng],17);else startLoc()}
 /* ================= HOJA INFERIOR ================= */
 const sheet=$('#sheet');let tab='explorar';
 function fabPos(){const nh=$('#nav').getBoundingClientRect().height;document.documentElement.style.setProperty('--navh',nh+'px');const sh=sheet.classList.contains('open')?sheet.getBoundingClientRect().height:0;$('#fabs').style.bottom=(sh+nh+12)+'px';$('#fabs').classList.toggle('hide',sh>innerHeight*.42)}
-function openSheet(ti,html,mini){$('#sTitle').textContent=ti;$('#sBody').innerHTML=html;sheet.classList.toggle('mini',!!mini);sheet.classList.remove('full');sheet.classList.add('open');$('#sBody').scrollTop=0;requestAnimationFrame(fabPos)}
+function openSheet(ti,html,mini){$('#sTitle').textContent=ti;$('#sBody').onclick=null;$('#sBody').innerHTML=html;sheet.classList.toggle('mini',!!mini);sheet.classList.remove('full');sheet.classList.add('open');$('#sBody').scrollTop=0;requestAnimationFrame(fabPos)}
 function closeSheet(){sheet.classList.remove('open');route.clearLayers();setNav('explorar');setTimeout(fabPos,260)}
 $('#sClose').onclick=closeSheet;$('#handle').onclick=()=>{sheet.classList.toggle('full');requestAnimationFrame(fabPos)};
 {let sy=null;const st=e=>{sy=e.touches[0].clientY},en=e=>{if(sy==null)return;const dy=e.changedTouches[0].clientY-sy;sy=null;if(dy<-40)sheet.classList.add('full');else if(dy>50){sheet.classList.contains('full')?sheet.classList.remove('full'):closeSheet()}requestAnimationFrame(fabPos)};
@@ -630,27 +637,45 @@ function posOn(line,p){const c=line.coords,kx=111320*Math.cos(p.lat*Math.PI/180)
  for(let i=1;i<c.length;i++){const ax=(c[i-1].lng-p.lng)*kx,ay=(c[i-1].lat-p.lat)*ky,bx=(c[i].lng-p.lng)*kx,by=(c[i].lat-p.lat)*ky,dx=bx-ax,dy=by-ay,l2=dx*dx+dy*dy;let tt=l2?-(ax*dx+ay*dy)/l2:0;tt=Math.max(0,Math.min(1,tt));const x=ax+dx*tt,y=ay+dy*tt,d=Math.hypot(x,y);if(d<best){best=d;bi=i-1;bpos=line.cum[i-1]+Math.sqrt(l2)*tt}}
  return{pos:bpos,d:best,i:bi}}
 $('#linesBtn').onclick=linesPanel;
-async function linesPanel(){route.clearLayers();setNav('explorar');openSheet('Líneas de bus y tranvía','<p class="meta">Cargando líneas del Ayuntamiento…</p>');let ls=[];try{ls=await loadBusLines()}catch(e){$('#sBody').innerHTML='<p class="meta">No se pudieron cargar las líneas. Inténtalo de nuevo.</p>';return}
- const byId={};ls.forEach(l=>{(byId[l.id]=byId[l.id]||[]).push(l)});const ids=Object.keys(byId).sort((a,b)=>{const na=parseInt(a),nb=parseInt(b);return(isNaN(na)?999:na)-(isNaN(nb)?999:nb)||a.localeCompare(b)});
- const q=$('#sTitle').textContent==='Líneas de bus y tranvía';if(!q)return;
- $('#sBody').innerHTML=`<p class="meta" style="margin-top:0">Recorridos oficiales actuales (Ayuntamiento de Zaragoza, ${ids.length} líneas de bus + tranvía). Toca una para verla en el mapa.</p><input class="f" id="lq" placeholder="Busca una línea (p. ej. 35, Ci1, N3)"><ul class="list" id="ll"></ul>`;
- const rows=[{id:'L1',name:'Tranvía · Avenida de la Academia – Mago de Oz',tram:true},...ids.map(id=>({id,name:(byId[id].find(x=>x.name)||{}).name||'',tipo:byId[id][0].tipo}))];
- const draw=f=>{const r=rows.filter(x=>!f||norm(x.id+' '+x.name).includes(norm(f)));$('#ll').innerHTML=r.map((x,i)=>`<li data-i="${rows.indexOf(x)}">${badge(x.id)}<div><b>${esc(x.name||('Línea '+x.id))}</b><span class="meta">${x.tram?'Tiempos en directo':esc(x.tipo||'Bus urbano')}</span></div></li>`).join('')};draw('');
- $('#lq').oninput=e=>draw(e.target.value);$('#ll').onclick=e=>{const li=e.target.closest('li[data-i]');if(!li)return;const x=rows[+li.dataset.i];x.tram?showTram():showLine(x.id,byId[x.id])}}
+const LDET={},LBASE=ZGZ+'urbanismo-infraestructuras/transporte-urbano/linea-autobus';
+async function lineDetail(code){if(LDET[code])return LDET[code];const j=await getJSON(LBASE+'/'+encodeURIComponent(code)+'.json?srsname=wgs84',{ttl:864e5,timeout:15000});
+ const dirs=[],stops=[],seen=new Set();(j.result||[]).forEach(e=>{const g=e.geometry;if(!g||!g.coordinates)return;
+  if(/LineString/.test(g.type)){const parts=(g.type==='LineString'?[g.coordinates]:g.coordinates).map(pt=>pt.map(c=>({lat:c[1],lng:c[0]})));const c=chain(parts);if(c.length>1)dirs.push({id:code,coords:c,cum:cum(c),name:''})}
+  else if(g.type==='Point'){const num=(String(e.description||'').match(/\d+/)||[])[0]||(String(e.link||e.about||'').match(/tuzsa-(\d+)/)||[])[1];if(!num)return;const id='tuzsa-'+num;if(seen.has(id))return;seen.add(id);const bs=BUS_STOPS.find(x=>x.id===id);stops.push({id,n:String(e.title||'').replace(/^Parada\s+/i,''),lat:g.coordinates[1],lng:g.coordinates[0],link:'https://zaragoza-pasobus.avanzagrupo.com/frm_esquemaparadatime.php?poste='+num,lines:bs?bs.lines:[String(code).toUpperCase()]})}});
+ const near=p=>stops.length?stops.reduce((b,s)=>dist(s,p)<dist(b,p)?s:b,stops[0]).n:'';dirs.forEach(d=>{d.name=near(d.coords[d.coords.length-1])});
+ const name=dirs[0]&&stops.length?near(dirs[0].coords[0])+' – '+near(dirs[0].coords[dirs[0].coords.length-1]):'';
+ return LDET[code]={code,dirs,stops,name,upd:j.lastUpdated||''}}
+const lineGroup=id=>/^N/i.test(id)?'Nocturnas (Búho)':/^C/i.test(id)?'Circulares':/^\d{1,2}$/.test(id)?'Diurnas':'Otras líneas (barrios rurales, lanzaderas…)';
+const lineSort=(a,b)=>{const na=parseInt(String(a).replace(/\D/g,'')),nb=parseInt(String(b).replace(/\D/g,''));return(isNaN(na)?999:na)-(isNaN(nb)?999:nb)||String(a).localeCompare(String(b))};
+async function linesPanel(){route.clearLayers();setNav('explorar');openSheet('Líneas de bus y tranvía','<p class="meta">Cargando las líneas actuales del Ayuntamiento…</p>');let codes=[],src='api';
+ try{const j=await getJSON(LBASE+'.json',{ttl:864e5,timeout:15000});codes=[...new Set((j.result||[]).map(u=>decodeURIComponent(String(u).split('/').pop()).trim()).filter(Boolean))]}catch(e){}
+ if(!codes.length){try{codes=[...new Set((await loadBusLines()).map(l=>l.id))];src='wfs'}catch(e){}}
+ if($('#sTitle').textContent!=='Líneas de bus y tranvía')return;
+ if(!codes.length){$('#sBody').innerHTML='<p class="meta">No se pudieron cargar las líneas (el servidor del Ayuntamiento no responde). Inténtalo en un rato.</p><button class="btn2" id="tramOnly" style="width:100%">Ver el tranvía</button>';$('#tramOnly').onclick=showTram;return}
+ const GO=['Diurnas','Circulares','Nocturnas (Búho)','Otras líneas (barrios rurales, lanzaderas…)'];codes.sort((x,y)=>GO.indexOf(lineGroup(x))-GO.indexOf(lineGroup(y))||lineSort(x,y));const names={};Object.values(LDET).forEach(d=>names[d.code]=d.name);
+ $('#sBody').innerHTML=`<p class="meta" style="margin-top:0">${codes.length} líneas de bus y el tranvía, con recorridos y paradas actualizados del Ayuntamiento de Zaragoza. Toca una para verla en el mapa.</p><input class="f" id="lq" placeholder="Busca una línea o una parada (p. ej. 35, Ci1, N3)"><div id="ll"></div>`;
+ const rows=[{id:'L1',name:'Avenida de la Academia – Mago de Oz',g:'Tranvía',tram:true},...codes.map(id=>({id,name:names[id]||'',g:lineGroup(id)}))];
+ const draw=f=>{const r=rows.filter(x=>!f||norm(x.id+' '+x.name+' '+x.g).includes(norm(f)));let html='',cur='';r.forEach(x=>{if(x.g!==cur){cur=x.g;html+=`<h3 class="lgh">${esc(cur)}</h3>`}html+=`<div class="lrow" data-i="${rows.indexOf(x)}">${badge(x.id)}<div><b>${esc(x.name||('Línea '+x.id))}</b><span class="meta">${x.tram?'Tiempos en directo':'Toca para ver recorrido y paradas'}</span></div></div>`});$('#ll').innerHTML=html||'<p class="meta">Ninguna línea coincide.</p>'};draw('');
+ $('#lq').oninput=e=>draw(e.target.value);$('#ll').onclick=e=>{const li=e.target.closest('[data-i]');if(!li)return;const x=rows[+li.dataset.i];x.tram?showTram():showLine(x.id)}}
 async function showTram(){if(!chipOn.transporte){chipOn.transporte=true;store.set('zf_chips',chipOn);renderChips();G.transporte.addTo(map)}await loadTransport();lineLayer.clearLayers();route.clearLayers();const st=await loadTramStops();
  const seen=new Set(),uniq=st.filter(s=>{const k=norm(s.n);if(seen.has(k))return false;seen.add(k);return true});
  if(uniq.length)map.fitBounds(uniq.map(s=>[s.lat,s.lng]),{paddingTopLeft:[30,150],paddingBottomRight:[30,innerHeight*.5]});
  openSheet('Tranvía L1',`<div class="pills"><span class="pill b">${uniq.length} paradas</span><span class="pill g">Tiempos en directo</span></div><ul class="list" id="tl">${uniq.map((s,i)=>`<li data-i="${i}">${badge('L1')}<div><b>${esc(s.n)}</b><span class="meta">${s.dest.slice(0,2).map(d=>esc(d.destino)+': '+esc(d.minutos)+' min').join(' · ')||'Sin datos ahora'}</span></div><span class="r">${me?fmtD(dist(me,s)):''}</span></li>`).join('')}</ul><button class="btn2" id="backL" style="width:100%">Todas las líneas</button>`);
  $('#tl').onclick=e=>{const li=e.target.closest('li[data-i]');if(li)tramCard(uniq[+li.dataset.i].id)};$('#backL').onclick=linesPanel}
-async function showLine(id,dirs){lineLayer.clearLayers();route.clearLayers();const c=lineColor(id);const stops=(await loadBusStops()).filter(s=>s.lines.includes(id));
+async function showLine(id){lineLayer.clearLayers();route.clearLayers();const c=lineColor(id);openSheet('Línea '+id,'<p class="meta">Cargando recorrido y paradas…</p>',true);
+ await loadBusStops();let det=null;try{det=await lineDetail(id)}catch(e){}
+ if(!det||!det.dirs.length){try{const ls=(await loadBusLines()).filter(l=>l.id===String(id).toUpperCase());if(ls.length)det={code:id,dirs:ls,stops:BUS_STOPS.filter(s=>s.lines.includes(String(id).toUpperCase())),name:ls[0].name}}catch(e){}}
+ if(!det||!det.dirs.length){openSheet('Línea '+id,'<p class="meta">No se pudo cargar esta línea ahora mismo. Inténtalo en un rato.</p><button class="btn2" id="backL" style="width:100%">Todas las líneas</button>',true);$('#backL').onclick=linesPanel;return}
+ const dirs=det.dirs,stops=det.stops;
  dirs.forEach((l,k)=>{L.polyline(l.coords.map(p=>[p.lat,p.lng]),{color:'#fff',weight:9,opacity:.9}).addTo(lineLayer);L.polyline(l.coords.map(p=>[p.lat,p.lng]),{color:c,weight:5,opacity:.95,dashArray:k?'10 6':null}).addTo(lineLayer)});
  stops.forEach(s=>L.circleMarker([s.lat,s.lng],{radius:6,color:'#fff',weight:2,fillColor:c,fillOpacity:1}).on('click',()=>busCard(s)).addTo(lineLayer));
  const all=dirs.flatMap(l=>l.coords.map(p=>[p.lat,p.lng]));if(all.length)map.fitBounds(all,{paddingTopLeft:[30,150],paddingBottomRight:[30,innerHeight*.5]});
- const d0=dirs[0];const ord=stops.map(s=>({s,p:posOn(d0,s)})).filter(o=>o.p.d<80).sort((a,b)=>a.p.pos-b.p.pos).map(o=>o.s);
- openSheet('Línea '+id,`<div class="hero" style="background:linear-gradient(135deg,${c},${c}cc)"><span class="hi" style="font:700 18px Roboto,sans-serif">${esc(id)}</span><div><b>${esc(dirs[0].name||'Bus urbano')}</b><span>${dirs.length>1?'Ida (línea continua) y vuelta (discontinua)':'Recorrido'}</span></div></div><div class="pills"><span class="pill">${stops.length} paradas</span><span class="pill">${fmtD(d0.cum[d0.cum.length-1])}</span></div>
- <ul class="list" id="sl">${(ord.length?ord:stops).map((s,i)=>`<li data-i="${i}"><span class="ic" style="background:${c}"><svg viewBox="0 0 24 24"><path d="${P.bus}"/></svg></span><div><b>${esc(s.n.replace(/^\(\d+\)\s*/,'').replace(/\s*L[ií]neas?:.*$/,''))}</b><span class="meta">Líneas: ${esc(s.lines.join(', '))}</span></div><span class="r">${me?fmtD(dist(me,s)):''}</span></li>`).join('')}</ul>
- <div class="actions"><button class="act" id="backL">Todas las líneas</button><button class="act" id="hideL">Quitar del mapa</button></div>`);
- const list=ord.length?ord:stops;$('#sl').onclick=e=>{const li=e.target.closest('li[data-i]');if(li)busCard(list[+li.dataset.i])};$('#backL').onclick=linesPanel;$('#hideL').onclick=()=>{lineLayer.clearLayers();closeSheet()}}
+ const sec=(d,k)=>{const ord=stops.map(s=>({s,p:posOn(d,s)})).filter(o=>o.p.d<70).sort((a,b)=>a.p.pos-b.p.pos).map(o=>o.s);return{d,k,ord}};const S=dirs.slice(0,2).map(sec);
+ const nm=s=>esc(s.n.replace(/^\(\d+\)\s*/,'').replace(/\s*L[ií]neas?:.*$/,''));const LIST=[];
+ const listH=S.map(x=>`<h3 class="lgh">${x.k?'Vuelta':'Ida'} → ${esc(x.d.name||'')}</h3>`+(x.ord.length?x.ord:stops).map(s=>{LIST.push(s);return `<div class="lrow" data-s="${LIST.length-1}"><span class="ic" style="background:${c}"><svg viewBox="0 0 24 24"><path d="${P.bus}"/></svg></span><div><b>${nm(s)}</b><span class="meta">Poste ${esc(s.id.replace('tuzsa-',''))}${s.lines&&s.lines.length>1?' · también: '+esc(s.lines.filter(l=>l!==String(id).toUpperCase()).join(', ')):''}</span></div><span class="r">${me?fmtD(dist(me,s)):''}</span></div>`}).join('')).join('');
+ openSheet('Línea '+id,`<div class="hero" style="background:linear-gradient(135deg,${c},${c}cc)"><span class="hi" style="font:700 18px Roboto,sans-serif">${esc(id)}</span><div><b>${esc(det.name||'Bus urbano')}</b><span>${dirs.length>1?'Ida (continua) y vuelta (discontinua)':'Recorrido'}${det.upd?' · actualizado '+esc(String(det.upd).slice(0,10)):''}</span></div></div><div class="pills"><span class="pill">${stops.length} paradas</span><span class="pill">${fmtD(dirs[0].cum[dirs[0].cum.length-1])}</span></div>
+ <div class="actions"><button class="act" id="backL">Todas las líneas</button><button class="act" id="hideL">Quitar del mapa</button></div>${listH}`);
+ $('#sBody').onclick=e=>{const li=e.target.closest('[data-s]');if(li)busCard(LIST[+li.dataset.s])};$('#backL').onclick=linesPanel;$('#hideL').onclick=()=>{lineLayer.clearLayers();closeSheet()}}
 
 /* ================= BUS Y TRANVÍA: CÁLCULO DENTRO DE LA APP ================= */
 const WALK=1.25,WF=1.3,BUS_V=3.9,TRAM_V=5;
@@ -667,10 +692,11 @@ async function calcTransit(){const el=$('#tOut');if(!el||!me||!dest)return;const
    const w1=dist(o,sO)*WF/WALK,w2=dist(sD,d)*WF/WALK,ride=dist(sO,sD)*1.15/TRAM_V+60;let wait=null,real=false;
    if(live&&mins.length){const next=mins.find(m=>m*60>=w1-30);if(next!=null){wait=next*60-w1;real=true}}if(wait==null)wait=5*60;wait=Math.max(0,wait);
    opts.push({kind:'tram',id:'L1',from:sO,to:sD,w1,w2,wait,ride,real,tot:w1+wait+ride+w2,towards:toS?'Mago de Oz':'Avenida de la Academia',coords:null})}}catch(e){}
- try{const [stops,lines]=await Promise.all([loadBusStops(),loadBusLines()]);
+ try{const stops=await loadBusStops();
   const sO=stops.map(s=>({s,d:dist(o,s)})).filter(x=>x.d<550).sort((a,b)=>a.d-b.d).slice(0,14),sD=stops.map(s=>({s,d:dist(d,s)})).filter(x=>x.d<550).sort((a,b)=>a.d-b.d).slice(0,14);
   const ids=new Set(sO.flatMap(x=>x.s.lines).filter(id=>sD.some(y=>y.s.lines.includes(id))));const best={};
-  for(const id of ids){for(const ln of lines.filter(l=>l.id===id)){
+  const idList=[...ids].slice(0,10),dets={};await Promise.all(idList.map(async id=>{let dd=null;try{dd=(await lineDetail(id)).dirs}catch(e){}if(!dd||!dd.length){try{dd=(await loadBusLines()).filter(l=>l.id===id)}catch(e){dd=[]}}dets[id]=dd}));
+  for(const id of idList){for(const ln of dets[id]){
    const A=sO.filter(x=>x.s.lines.includes(id)).map(x=>({...x,p:posOn(ln,x.s)})).filter(x=>x.p.d<60),B=sD.filter(x=>x.s.lines.includes(id)).map(x=>({...x,p:posOn(ln,x.s)})).filter(x=>x.p.d<60);
    for(const a of A)for(const b of B){const rd=b.p.pos-a.p.pos;if(rd<150)continue;const w1=a.d*WF/WALK,w2=b.d*WF/WALK,ride=rd/BUS_V;const tot=w1+6*60+ride+w2;if(!best[id]||tot<best[id].tot)best[id]={kind:'bus',id,from:a.s,to:b.s,w1,w2,wait:6*60,ride,real:false,tot,line:ln,pa:a.p.i,pb:b.p.i,towards:ln.name}}}}
   const bus=Object.values(best).sort((a,b)=>a.tot-b.tot).slice(0,4);
